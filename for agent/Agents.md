@@ -1,919 +1,423 @@
-# Rencana Induk Penyelarasan dan Pengembangan Modul MPPL 0–6
+# PLAN CHATGPT — Pengembangan Modul 2 dan Modul 3 MPPL
 
-## Acuan Penyelarasan Materi Lama, Materi Tambahan, Kesinambungan Antarmodul, dan Operasional Praktikum
+**Tujuan dokumen:** Menjadi panduan kerja ChatGPT saat membantu merevisi Modul 2 dan Modul 3 praktikum Manajemen Proyek Perangkat Lunak (MPPL), agar materi lebih konseptual, saling terhubung, dan tetap mempertahankan kegiatan praktikum pada modul lama.
 
-**Tujuan dokumen**\
-Dokumen ini menjadi acuan bersama bagi seluruh penyusun Modul 0–6 agar revisi setiap modul tetap konsisten dengan alur praktikum MPPL,
-mempertahankan materi lama yang masih relevan, serta menambahkan konsep
-yang diperlukan tanpa mengubah fokus utama praktikum.
+**Sumber utama yang harus dijadikan acuan:**
+- `Modul 1 - Inisiasi Proyek & Pengaturan Jira(1).pdf` — Modul 1 revisi terbaru, **Versi 2.1, Januari 2027**. Ini menjadi acuan utama untuk bahasa, format, komposisi tim, istilah, artefak, dan kesinambungan Modul 2–3.
+- `Modul 1.pdf` — Modul 1 versi sebelumnya (Version 2.0, January 2026); gunakan hanya untuk membandingkan perubahan bila diperlukan, bukan sebagai acuan utama.
+- `Modul 2.pdf` — Modul 2: *Cost Estimation & Product Backlog* (Version 2.0, January 2026).
+- `Modul 3.pdf` — Modul 3: *Sprint Planning & Scheduling* (Version 2.0, January 2026).
+- `1a666c0baa457f0d4c6f8679afce187a10957module.pdf` — *PMBOK® Guide – Seventh Edition and The Standard for Project Management* (2021).
 
-## 0. Arahan utama untuk seluruh penyusun modul (WAJIB DIBACA)
 
-Dokumen ini merupakan **rencana induk penyelarasan Modul 0–6**. Gunakan sebagai sumber konteks ketika menyusun atau merevisi salah satu modul. Jangan membaca satu modul secara terpisah dari rangkaian praktikum.
 
-### 0.1 Prinsip kesinambungan
 
-1. Praktikum menggunakan **satu proyek kelompok yang berlanjut dari Modul 1 sampai Modul 6**. Jangan membuat proyek, workspace Jira, atau artefak baru yang tidak diminta oleh alur modul.
-2. Setiap modul harus menyebutkan masukan dari modul sebelumnya dan keluaran yang akan digunakan modul berikutnya.
-3. Pertahankan materi teknis lama yang masih relevan. Materi PMBOK/Agile ditambahkan sebagai penjelas konteks dan alasan praktik, bukan untuk menggusur kegiatan teknis.
-4. Jangan menganggap usulan di dokumen rencana sebagai isi modul lama yang sudah terverifikasi. Bedakan dengan jelas antara **materi lama**, **rekomendasi baru**, dan **keputusan kurikulum yang masih perlu dikonfirmasi**.
-5. Jika terdapat konflik antara modul lama dan ketentuan terbaru, gunakan versi resmi terbaru yang telah disepakati pengelola praktikum. Catat konflik dan jangan menyelesaikannya dengan asumsi.
-6. Gunakan istilah, nama peran, ukuran kelompok, target tugas, tools, dan rubrik secara konsisten di seluruh modul.
+## 1. Prinsip utama revisi
 
-### 0.2 Ketentuan lintas modul yang sudah diketahui
+1. **Jangan merombak struktur praktikum lama.** Pertahankan tema utama, urutan kegiatan, tutorial Jira, jumlah aktivitas, keluaran pokok, dan bentuk penilaian selama tidak ada masalah substansial.
+2. **Perkaya teori sebelum praktik.** Tambahkan penjelasan konsep, alasan penggunaan metode, hubungan antarartefak, asumsi, batasan, dan contoh singkat. Mahasiswa tidak cukup hanya mengikuti langkah tutorial.
+3. **Pertahankan tugas inti.** Modul 2 tetap menghasilkan estimasi awal dan Product Backlog. Modul 3 tetap menghasilkan estimasi Story Points dan Sprint 1 yang aktif di Jira.
+4. **Bangun kesinambungan artefak.** Setiap modul harus menggunakan hasil modul sebelumnya sebagai masukan, bukan membuat proyek atau dokumen baru yang terpisah.
+5. **Bedakan konsep PMBOK dari praktik Scrum/Jira.** PMBOK menjadi kerangka pemahaman manajemen proyek; Scrum menjelaskan kerangka kerja iteratif; Jira adalah alat untuk mengelola artefak dan alur kerja. Jangan menulis seolah-olah PMBOK mewajibkan Jira, Scrum, atau COCOMO.
+6. **Jaga kedalaman materi tetap proporsional.** Modul ditujukan untuk praktikum mahasiswa. Hindari memasukkan seluruh isi PMBOK atau teori manajemen proyek yang tidak langsung mendukung tugas.
+7. **Gunakan istilah secara konsisten.** Ikuti gaya Modul 1 Versi 2.1: penjelasan utama dalam Bahasa Indonesia dengan istilah teknis bahasa Inggris yang lazim, lalu beri padanan/definisi saat pertama kali digunakan. Jangan kembali ke gaya naskah penuh bahasa Inggris pada Modul 2–3 kecuali ada arahan baru.
+8. **Ikuti konteks tim Modul 1 terbaru.** Asumsikan kelompok beranggotakan 4–5 mahasiswa dan menggunakan lima peran fungsional (Manager, Initiator, Planner, Executor, Closing Role), dengan satu peran ganda diperbolehkan untuk kelompok beranggotakan empat orang. Jangan memakai lagi ketentuan lama maksimal tiga anggota.
 
-- **Ukuran kelompok terbaru: 4–5 mahasiswa.** Modul 0 versi 1.0 masih menyebut tepat 3 mahasiswa; ketentuan lama tersebut harus diperbarui agar selaras dengan Modul 1 terbaru.
-- Modul 1 menggunakan lima peran: **Manager, Initiator, Planner, Executor, dan Closing Role**. Untuk kelompok beranggotakan 4 orang, satu anggota dapat memegang dua peran dengan tanggung jawab yang tetap dibedakan; untuk 5 orang, satu peran per anggota.
-- Kelompok harus mengikuti kelas praktikum yang sesuai dengan pembagian resmi.
-- Jira/workspace yang dibuat pada Modul 1 dilanjutkan pada modul berikutnya. Jangan meminta kelompok membuat workspace baru.
-- Modul 3 menggunakan backlog dari Modul 2, Story Points, Planning Poker, Sprint Goal, Sprint Backlog, dan Sprint 1 aktif di Jira.
-- Modul 4 melanjutkan User Story/Acceptance Criteria dan Sprint Backlog untuk merancang user flow, antarmuka, serta prototipe.
-- Modul 6 versi PDF yang diperiksa membahas **Non-Functional Testing dan Performance Testing**. Jangan menggantinya menjadi Sprint Reporting/Project Closing hanya karena terdapat usulan lama di `plan.md` atau `plan1.md`.
+## 2. Penilaian terhadap rencana awal
 
-### 0.3 Cara AI/penyusun lain menggunakan dokumen ini
+### 2.1 Arah yang sudah tepat
 
-Saat membantu menyusun modul, AI atau penyusun harus:
+- Mempertahankan alur besar Modul 1 sampai Modul 6 merupakan keputusan yang baik. Urutan inisiasi proyek → perencanaan ruang lingkup dan estimasi → perencanaan Sprint → desain/prototipe → dokumentasi → monitoring dan penutupan sudah membentuk perjalanan proyek yang mudah diikuti.
+- Penguatan Modul 2 melalui estimasi biaya, anggaran, dan backlog sesuai dengan *Planning Performance Domain* PMBOK 7.
+- Mempertahankan Story Points, Planning Poker, time-boxing, dan Sprint Planning pada Modul 3 juga tepat. Materi ini selaras dengan perencanaan adaptif dalam PMBOK 7.
+- Gagasan menghubungkan hasil perencanaan dengan pengukuran di modul berikutnya merupakan benang merah yang penting.
 
-- Membaca bagian modul yang sedang dikerjakan beserta bagian kesinambungan Modul 1–6.
-- Mengacu pada PDF modul sumber untuk menyatakan apa yang benar-benar sudah ada. Jangan mengarang subbab, aktivitas, target, atau rubrik versi lama.
-- Mempertahankan struktur umum modul: Pendahuluan (Objectives, Module Targets, Preparation, Keywords), materi, Practicum Activities & Worksheets, dan Assessment Rubric, kecuali ada alasan yang disepakati.
-- Menandai rekomendasi tambahan dengan `[baru]`, materi lama yang diperbaiki dengan `[revisi]`, dan materi yang dipertahankan dengan `[tetap]` selama tahap perencanaan.
-- Memastikan tujuan, materi, langkah aktivitas, hasil yang dikumpulkan, dan rubrik saling cocok. Jangan sampai target di bagian awal berbeda dengan instruksi aktivitas atau rubrik.
-- Menulis instruksi praktikum secara operasional: apa yang dilakukan mahasiswa, di tools mana, artefak apa yang dihasilkan, bukti apa yang dikumpulkan, dan bagaimana hasilnya dinilai.
-- Tidak mengubah fokus modul atau menambah beban tugas besar tanpa alasan dan persetujuan pengelola praktikum.
+### 2.2 Koreksi yang perlu dilakukan
+
+**A. COCOMO bukan materi baru pada Modul 2.** Modul 2 versi lama sudah memiliki penjelasan software estimation, tiga project mode (Organic, Semi-Detached, Embedded), rumus Effort/Time/People, tabel koefisien, dan studi kasus Library System. Karena itu, tandai COCOMO sebagai **[tetap — diperdalam]**, bukan `[baru]`.
+
+**B. Estimasi biaya tenaga kerja juga sudah mulai ada.** Studi kasus Modul 2 telah menghitung biaya dengan mengalikan Person-Month dan asumsi gaji bulanan. Penambahan yang diperlukan adalah menjelaskan asumsi tarif, komponen anggaran, ketidakpastian, dan hubungan estimasi biaya dengan *cost baseline* serta *reserves*.
+
+**C. Story Points dan Planning Poker sudah ada pada Modul 3.** Materi lama sudah menjelaskan estimasi relatif, Fibonacci, konsensus Planning Poker, time-boxing, prioritas backlog, dan konfigurasi Active Sprint. Jadi tandai sebagai **[tetap — diperdalam]** atau **[revisi ringan]**, bukan materi baru.
+
+**D. Jangan menyebut COCOMO sebagai metode yang hanya cocok untuk Waterfall.** COCOMO I adalah model estimasi parametrik berbasis ukuran perangkat lunak (KLOC), yang dapat digunakan sebagai estimasi makro dengan asumsi dan keterbatasan yang dinyatakan secara jelas. Dalam alur Agile, posisikan COCOMO sebagai gambaran awal *effort/duration/staffing* tingkat proyek, bukan sebagai pengganti estimasi relatif per User Story.
+
+**E. Product Backlog tidak otomatis sama dengan Scope Baseline formal.** Dalam PMBOK 7, proyek adaptif dapat menguraikan tema/Epic menjadi fitur dan User Stories yang dikelola sebagai backlog serta disempurnakan secara bertahap. Sementara itu, istilah *Scope Baseline* dalam artefak PMBOK merujuk pada baseline lingkup yang disetujui dalam konteks tertentu, bukan sekadar daftar backlog yang terus berkembang. Gunakan istilah **initial product scope / initial Product Backlog** dan jelaskan keterkaitannya dengan batas In-Scope/Out-of-Scope pada Project Charter.
+
+**F. Hindari mencampur kerangka PMBOK edisi ke-6 dan ke-7.** *Five Process Groups* dan *Ten Knowledge Areas* adalah struktur yang dikenal dari PMBOK edisi ke-6. Jika modul menyatakan selaras dengan PMBOK 7, utamakan 12 prinsip dan 8 *Performance Domains*. Kerangka edisi ke-6 boleh disebut sebagai konteks historis/perbandingan bila memang diperlukan, bukan dijadikan struktur utama PMBOK 7.
+
+**G. Jangan mengubah nilai Story Points menjadi Person-Month secara langsung.** COCOMO dan Story Points mengukur hal yang berbeda dan digunakan pada tingkat perencanaan yang berbeda. Konversi ke durasi/biaya membutuhkan data empiris tim, misalnya velocity dan burn rate yang telah diamati, serta tetap memiliki ketidakpastian.
+
 
 ---
 
-## 1. Acuan utama dan prinsip penyusunan
+### 2.3 Tinjauan Modul 1 terbaru — Versi 2.1 (Januari 2027)
 
-### 1.1 Dokumen acuan
+Modul 1 Versi 2.1 menjadi fondasi langsung bagi revisi Modul 2 dan Modul 3. Perubahan yang harus dipertahankan dalam rencana lanjutan:
 
-1.  **Modul 1 --- Inisiasi Proyek & Pengaturan Jira, Versi 2.1, Januari
-    2027.** Acuan untuk konteks proyek, pembagian peran tim, Business
-    Case, Project Charter, ruang lingkup, stakeholder, dan konfigurasi
-    Jira.
-2.  **Modul 3 --- Perencanaan & Penjadwalan Sprint, Versi 2.1, Januari
-    2027.** Acuan kesinambungan backlog, Story Points, Sprint Goal,
-    Sprint Backlog, serta Sprint 1 yang sudah aktif.
-3.  **Modul 2 versi lama --- Cost Estimation & Product Backlog.** Sumber
-    materi lama Modul 2 yang harus dipertahankan.
-4.  **Modul 6 versi lama --- Performance Testing.** Sumber materi lama
-    Modul 6 yang harus dipertahankan.
-5.  **Rencana pengembangan sebelumnya (`plan.md`, `plan1.md`, dan
-    `plan_chatgpt.md`).** Digunakan sebagai catatan usulan penguatan
-    konsep, bukan pengganti isi modul sumber.
+- **Bahasa dan tampilan:** modul ditulis dalam Bahasa Indonesia, dengan istilah teknis Inggris dipertahankan. Modul 2 dan 3 sebaiknya mengikuti gaya ini agar terasa sebagai satu rangkaian.
+- **Komposisi tim:** kelompok terdiri dari 4–5 mahasiswa. Lima peran fungsionalnya adalah Manager, Initiator, Planner, Executor, dan Closing Role. Kelompok empat orang boleh menggabungkan dua peran pada satu anggota dengan batas tanggung jawab yang tetap jelas.
+- **Keluaran inisiasi:** Business Case, Project Charter, Stakeholder Analysis/Stakeholder Mapping, serta workspace Jira berbasis Scrum (Company-managed).
+- **Batas proyek:** Project Charter menetapkan Project Goal dan batas In-Scope/Out-of-Scope. Modul 2 harus menggunakan batas ini sebagai acuan saat merinci Epic dan User Story.
+- **Konteks Jira:** bagian hierarki pekerjaan di halaman 23 menjelaskan Project/Space, Epic, User Story, Task/Sub-task, dan Bug. Modul 2 melanjutkan struktur ini, bukan mengajarkan ulang dari awal.
+- **Peran Planner:** halaman 12 menghubungkan peran Planner dengan pemecahan Epic, Story Points, jadwal Sprint, estimasi biaya, dan risiko. Modul 2 dan 3 dapat mengaktifkan tanggung jawab ini secara bertahap: estimasi COCOMO/biaya pada Modul 2, lalu Story Points dan Sprint Planning pada Modul 3.
 
-**Catatan Modul 4:** PDF Modul 4 versi lama belum tersedia dalam bahan
-yang diperiksa saat dokumen ini disusun. Karena itu, bagian Modul 4
-merupakan acuan perencanaan berdasarkan tema *Prototyping with Figma*
-dan catatan rencana sebelumnya, bukan audit lengkap terhadap daftar isi
-Modul 4 lama. Cocokkan kembali dengan PDF Modul 4 sebelum menetapkan
-subbab dan aktivitas final.
+#### Catatan konsistensi yang perlu ditandai untuk peninjauan Modul 1
 
-### 1.2 Prinsip revisi
+1. **Five Process Groups dan PMBOK 7 (halaman 6–8).** Naskah mengaitkan Initiating, Planning, Executing, Monitoring & Controlling, dan Closing serta infografis “5 Process Group” dengan PMBOK Edisi ke-7. Agar akurat, jelaskan bahwa 12 prinsip dan 8 Performance Domains adalah struktur utama PMBOK 7, sedangkan Five Process Groups adalah kerangka proses yang dikenal dari pendekatan edisi sebelumnya/PMBOK 6 dan dapat disebut sebagai gambaran siklus manajerial umum. Jangan menyebut Five Process Groups sebagai salah satu dari delapan domain atau struktur inti PMBOK 7.
+2. **Stakeholder Analysis disebut sebagai keluaran, tetapi belum dijabarkan sebagai tugas khusus.** Pendahuluan halaman 4 dan tabel peran halaman 13 menyebut Stakeholder Analysis/Mapping, tetapi Objectives/Module Targets, aktivitas halaman 25, dan rubrik halaman 26 belum secara eksplisit meminta atau menilai artefak tersebut. Tentukan salah satu: tambahkan identifikasi/pemetaan stakeholder secara ringkas ke Activity 2 dan rubrik, atau nyatakan bahwa pemetaan stakeholder merupakan bagian dari dokumentasi inisiasi yang tidak menjadi deliverable penilaian tersendiri. Modul 2–3 jangan mengasumsikan ada stakeholder register lengkap sebelum hal ini dipastikan.
+3. **Rubrik Modul 1 meminta minimal 1 Epic dan User Stories, tetapi Activity 2 belum secara eksplisit menginstruksikan pembuatannya.** Agar rubrik dapat dikerjakan, tambahkan langkah pembuatan backlog awal: minimal satu Epic beserta satu atau lebih User Stories awal yang diturunkan dari kebutuhan klien dan masih dapat disempurnakan. Modul 2 kemudian mengembangkan backlog tersebut menjadi minimal 3 Epics dan 10 User Stories; ini merupakan perluasan, bukan pengulangan.
+4. **Company-managed belum dipastikan secara operasional.** Target Modul 1 menyebut Company-managed, tetapi tutorial halaman 20 menyatakan pemilihan itu hanya dilakukan bila pilihan muncul. Jika Company-managed memang wajib, tambahkan cara memverifikasi tipe proyek atau prosedur alternatif ketika pilihan tidak muncul; jangan menginstruksikan mahasiswa mengabaikan syarat wajib tanpa verifikasi.
+5. **Judul Activity 2 (halaman 25) sama dengan Activity 1.** Pertimbangkan mengganti menjadi “Inisiasi Proyek Berbasis Klien Nyata” atau judul lain yang membedakan akuisisi klien dan penyusunan dokumen.
+6. **Tanggal versi pada sampul** tertulis Januari 2027. Cocokkan dengan jadwal penerbitan resmi sebelum finalisasi.
 
--   **Dipertahankan:** materi lama yang masih relevan. Substansi,
-    contoh, tutorial, urutan praktik, dan keluaran utama tetap
-    digunakan; lakukan penerjemahan atau perapian bahasa seperlunya.
--   **Ditambahkan:** konsep baru yang belum ada di modul lama dan
-    diperlukan untuk menjelaskan alasan, konteks, atau penerapan
-    kegiatan praktikum.
--   **Disesuaikan/diperjelas:** materi lama yang tetap digunakan, tetapi
-    perlu diperbaiki alur, istilah, contoh, instruksi, atau hubungan
-    antarkonsepnya.
--   **Jangan membuat proyek atau artefak terpisah:** setiap modul
-    melanjutkan proyek, dokumen, backlog, dan Jira yang sudah dibuat
-    pada modul sebelumnya.
--   **Jangan menghapus materi teknis lama hanya untuk memasukkan teori
-    baru.** Teori tambahan sebaiknya singkat, relevan, dan langsung
-    dihubungkan dengan aktivitas praktikum.
--   Pertahankan pola modul: Pendahuluan (Objectives, Module Targets,
-    Preparation, Keywords), materi, Practicum Activities & Worksheets,
-    dan Assessment Rubric, kecuali ada alasan yang jelas untuk
-    mengubahnya.
-
-## 2. Benang merah Modul 1--6
-
-  -------------------------------------------------------------------------------
-  Modul             Fokus             Masukan dari modul Keluaran yang diteruskan
-                                      sebelumnya         
-  ----------------- ----------------- ------------------ ------------------------
-  1                 Inisiasi proyek   Ide/kebutuhan      Business Case, Project
-                    dan pengaturan    proyek dan calon   Charter, batas
-                    Jira              klien              In-Scope/Out-of-Scope,
-                                                         stakeholder, tim, Jira,
-                                                         backlog awal
-
-  2                 Estimasi          Business Case,     Estimasi COCOMO dan
-                    biaya/usaha dan   Project Charter,   biaya awal, Epic, User
-                    Product Backlog   ruang lingkup,     Story, Acceptance
-                                      stakeholder, Jira  Criteria, Product
-                                      dan backlog awal   Backlog
-                                      Modul 1            
-
-  3                 Estimasi relatif  Product Backlog,   Story Points, hasil
-                    dan perencanaan   User Story,        Planning Poker, Sprint
-                    Sprint            prioritas dan      Goal, Sprint Backlog,
-                                      Acceptance         Sprint 1 aktif di Jira
-                                      Criteria dari      
-                                      Modul 2            
-
-  4                 Perancangan UI/UX User Story,        User flow, rancangan
-                    dan validasi      Acceptance         antarmuka, prototipe
-                    prototipe         Criteria, Sprint   interaktif, umpan
-                                      Goal dan Sprint    balik/validasi
-                                      Backlog dari Modul stakeholder
-                                      3                  
-
-  5                 Dokumentasi       Produk/prototipe   User Manual dan
-                    produk dan serah  dan hasil          dokumentasi proyek
-                    terima            pengembangan       sesuai ketentuan modul
-                    pengetahuan                          
-
-  6                 Pengujian         Aplikasi           Hasil pengujian, metrik,
-                    non-fungsional    web/mobile yang    analisis masalah, bukti
-                    dan performance   telah dikembangkan pengujian, dan laporan
-                    testing           dan dokumentasi    
-                                      proyek             
-  -------------------------------------------------------------------------------
-
-**Perhatian:** Berdasarkan Modul 6 lama yang ditemukan, fokus Modul 6
-adalah *Non-Functional Testing* dan *Performance Testing*, bukan *Sprint
-Simulation & Reporting*. Jangan mengganti fokus tersebut menjadi laporan
-Sprint kecuali ada keputusan kurikulum atau versi modul resmi yang lebih
-baru.
-
-------------------------------------------------------------------------
-
-# 2. Rencana Pengembangan Modul 0
-
-## 2.1 Identitas dan fungsi
-
-**Judul dipertahankan:** `MODULE 0 – PRACTICUM GUIDELINES`
-
-Modul 0 berfungsi sebagai **orientasi, tata kelola, dan pemeriksaan kesiapan praktikum**. Modul ini menjelaskan bagaimana praktikum MPPL berjalan, aturan yang harus diikuti, tanggung jawab mahasiswa, penggunaan sistem administrasi, serta kesiapan sebelum memasuki Modul 1. Modul 0 tidak perlu menjadi kuliah teori PMBOK; pengenalan konsep manajemen proyek yang lebih mendalam berada di Modul 1.
-
-Sasaran operasional yang digunakan dalam perencanaan ini adalah kondisi terberat: **2 asisten menangani hingga 50 mahasiswa dalam sesi 100 menit**. Desain sesi harus menghindari pemeriksaan individual satu per satu dan konsultasi panjang yang menghambat kelompok lain.
-
-## 2.2 Isi Modul 0 versi lama (1.0) yang terverifikasi
-
-PDF `MPPL MODULE 0 - PRACTICUM GUIDELINES`, Version 1.0, February 2026, memiliki struktur berikut:
-
-- Introduction.
-- A. General Practicum Guidelines:
-  - Official Practicum Website.
-  - Team Formation and Submission.
-  - Practicum Implementation Phases: Weeks 1–6 (Learning/Material Phase), Module Continuity Policy, Weeks 7–12 (Evaluation/Demo Phase).
-  - Mandatory Consultations.
-  - Attendance Policy and Sanctions.
-  - Module 1 Prerequisites.
-- B. Ramadan-Specific Practicum Guidelines:
-  - Learning Mode.
-  - Material Delivery Approach.
-  - Google Meet Session Flow.
-  - Attendance and Practicum Etiquette.
-  - Q&A Sessions and Attendance Verification.
-  - Instructor Unavailability.
-  - Assessment Policy.
-  - Online Session Duration.
-- Closing Statement.
-
-Isi tersebut menjadi dasar revisi. Jangan menghapus aturan substantif tanpa keputusan pengelola praktikum.
-
-## 2.3 Materi lama yang dipertahankan
-
-| Materi versi 1.0 | Keputusan dan penyesuaian |
-|---|---|
-| Official Practicum Website | Pertahankan. Jelaskan fungsi website untuk pendaftaran kelompok, presensi, konsultasi, monitoring progres, data kelompok, dan status sanksi. Tambahkan demonstrasi singkat alur akses. |
-| Team Formation and Submission | Pertahankan mekanisme pendaftaran, tetapi **ubah ketentuan tepat 3 mahasiswa** menjadi 4–5 mahasiswa sesuai ketentuan Modul 1 terbaru. |
-| Practicum Implementation Phases | Pertahankan pembagian fase Weeks 1–6 dan Weeks 7–12 jika masih sesuai kalender resmi. Sajikan dalam timeline ringkas. |
-| Module Continuity Policy | Pertahankan. Perjelas indikator progres minimum, bukti yang harus tersedia, dan konsekuensi jika belum memenuhi syarat demo. |
-| Mandatory Consultations | Pertahankan. Jelaskan frekuensi, alur, bukti konsultasi, pencatatan pada sistem, dan tanggung jawab kelompok. |
-| Attendance Policy and Sanctions | Pertahankan substansi aturan, tetapi perjelas validasi ketidakhadiran, dokumen alasan, proses pemberitahuan, dan mekanisme keputusan sanksi. |
-| Module 1 Prerequisites | Pertahankan. Ubah menjadi checklist kesiapan, termasuk akun Jira aktif dan pemahaman dasar pembuatan/configuration workspace. |
-| Ramadan-Specific Guidelines | Pertahankan sebagai lampiran atau bagian kondisional yang hanya berlaku ketika jadwal praktikum berlangsung pada periode Ramadan. Jangan campurkan aturan kondisional dengan prosedur umum. |
-
-**Catatan konflik yang wajib diselesaikan:** Modul 0 versi 1.0 menyatakan satu kelompok tepat 3 mahasiswa, sedangkan Modul 1 terbaru menggunakan 4–5 mahasiswa. Gunakan 4–5 sebagai ketentuan terbaru dalam draf revisi, tetapi pastikan keputusan tersebut telah disahkan pengelola praktikum sebelum modul dipublikasikan.
-
-## 2.4 Struktur Modul 0 yang direkomendasikan
-
-### A. Practicum Overview and Governance `[revisi]`
-
-- Tujuan dan ruang lingkup praktikum MPPL.
-- Gambaran alur Modul 1–6 dan kesinambungan proyek.
-- Fase pembelajaran dan fase evaluasi/demo.
-- Peran mahasiswa, asisten, dan dosen/instruktur.
-- Website resmi praktikum dan fungsi utamanya.
-
-Batasi bagian ini pada orientasi. Jangan mengulang teori PMBOK secara panjang.
-
-### B. Team Formation and Responsibilities `[revisi]`
-
-- Ketentuan kelompok 4–5 mahasiswa.
-- Kelas praktikum dan mekanisme pendaftaran kelompok.
-- Pengenalan lima peran Modul 1: Manager, Initiator, Planner, Executor, dan Closing Role.
-- Ketentuan kelompok 4 orang (satu anggota memegang dua peran dengan tanggung jawab berbeda) dan kelompok 5 orang (satu peran per anggota), mengikuti ketentuan Modul 1 terbaru.
-- Batas waktu pengumpulan dan prosedur koreksi/perubahan data kelompok.
-
-Pengenalan tugas tiap peran cukup singkat; uraian dan penerapannya dibahas di Modul 1.
-
-### C. Practicum Rules and Assessment `[revisi]`
-
-- Presensi dan etika praktikum.
-- Konsultasi wajib dan pencatatan hasilnya.
-- Monitoring progres dan persyaratan minimum sebelum demo.
-- Mekanisme penilaian selama fase pembelajaran dan demo.
-- Ketentuan pelanggaran, sanksi, dan proses klarifikasi.
-
-Gunakan tabel aturan dengan kolom: ketentuan, tindakan yang wajib dilakukan, bukti/sistem pencatatan, dan konsekuensi. Pastikan aturan sanksi disetujui pengelola praktikum dan tidak ambigu.
-
-### D. Practicum Readiness Checklist `[baru]`
-
-Setiap kelompok memeriksa bahwa: anggota sesuai ketentuan; kelas dan data kelompok benar; pembagian peran sudah ditetapkan; seluruh anggota memahami aturan; setiap anggota memiliki akun Jira aktif; kelompok dapat mengakses website praktikum; dan kelompok mengetahui jadwal konsultasi serta mekanisme presensi. Checklist menjadi bukti kesiapan, bukan penilaian teknis proyek.
-
-## 2.5 Rancangan pelaksanaan 100 menit untuk 50 mahasiswa dan 2 asisten
-
-Gunakan model **One-to-Many Briefing + Parallel Group Verification**: penjelasan aturan disampaikan kepada seluruh kelas sekaligus, sementara pemeriksaan administratif dilakukan paralel berdasarkan kelompok. Dengan kelompok 4–5 orang, jumlah kelompok diperkirakan 10–13. Setiap asisten menangani sekitar 5–7 kelompok.
-
-| Waktu | Kegiatan | Pelaksanaan |
-|---|---|---|
-| 00–10 (10 menit) | Presensi dan persiapan | Mahasiswa mengisi presensi, duduk bersama kelompok, dan menyiapkan data/akun. |
-| 10–25 (15 menit) | Briefing aturan | Asisten 1 memimpin; Asisten 2 membantu dan mencatat pertanyaan. |
-| 25–35 (10 menit) | Demonstrasi sistem | Tunjukkan website praktikum, pendaftaran kelompok, presensi, dan pencatatan konsultasi. Asisten 1 demo; Asisten 2 membantu kendala teknis. |
-| 35–80 (45 menit) | Verifikasi kelompok paralel | Asisten 1 dan 2 memeriksa kelompok yang telah ditetapkan. Target 6–7 menit per kelompok. |
-| 80–90 (10 menit) | Penanganan kasus khusus | Tangani kelompok belum lengkap, data tidak cocok, akun bermasalah, dan pertanyaan yang belum selesai. |
-| 90–100 (10 menit) | Penutupan dan konfirmasi | Umumkan status kesiapan, tenggat tindak lanjut, dan prasyarat Modul 1. |
-
-Pembagian kerja: Asisten 1 memimpin briefing dan demo, kemudian memverifikasi kelompok 1–5/7; Asisten 2 membantu briefing/demo, kemudian memverifikasi kelompok berikutnya. Nomor kelompok dibagi sebelum sesi dan tidak boleh terjadi antrean bebas.
-
-**Batas kapasitas:** 7 kelompok × 7 menit = 49 menit, sehingga sedikit melebihi slot verifikasi 45 menit. Karena itu, target normal adalah 5–6 kelompok per asisten atau maksimal 6 menit per kelompok. Untuk 13 kelompok, kelompok yang membutuhkan pemeriksaan lebih lama harus masuk daftar tindak lanjut setelah sesi. Jangan menjanjikan seluruh masalah individual selesai dalam 100 menit.
-
-## 2.6 Persiapan sebelum sesi (wajib untuk skenario 50 mahasiswa)
-
-Agar 100 menit realistis, data administratif harus dikumpulkan sebelum pertemuan. Jangan menggunakan sesi Modul 0 untuk membentuk semua kelompok dari nol.
-
-- Buka pengumpulan data kelompok sebelum sesi dengan tenggat yang jelas.
-- Minta satu formulir per kelompok berisi nama, NIM, kelas, kontak ketua, pembagian peran, dan status akun Jira tiap anggota.
-- Siapkan daftar kelompok bernomor dan pembagian kelompok untuk masing-masing asisten.
-- Siapkan tautan website, QR code, slide aturan, FAQ, serta panduan singkat akses Jira.
-- Siapkan lembar rekap bersama yang dapat diperbarui kedua asisten.
-- Identifikasi kelompok yang belum lengkap atau memiliki masalah sebelum sesi dimulai.
-
-## 2.7 Prosedur verifikasi dan penanganan kendala
-
-Verifikasi dilakukan **per kelompok**, bukan dengan memanggil 50 mahasiswa satu per satu. Satu perwakilan kelompok menyampaikan data, asisten mencocokkan data dengan daftar yang telah dikumpulkan, lalu mencatat status.
-
-| Kendala | Tindakan saat sesi |
-|---|---|
-| Kesalahan data anggota | Koreksi saat verifikasi jika bukti tersedia. |
-| Akun Jira belum aktif | Berikan panduan dan tenggat penyelesaian; catat sebagai tindak lanjut. |
-| Kelompok belum lengkap | Catat anggota yang belum ada dan arahkan ke prosedur pembentukan kelompok. |
-| Tidak memahami aturan umum | Jawab melalui briefing/FAQ agar jawaban konsisten untuk semua. |
-| Kendala website | Catat kendala dan eskalasi ke penanggung jawab teknis. |
-| Persoalan presensi/sanksi | Catat dan tindak lanjuti secara administratif; hindari diskusi panjang di depan kelas. |
-
-Status rekap minimal: **Siap**, **Siap dengan tindak lanjut**, atau **Belum siap**. Status bukan pengganti keputusan resmi pengelola praktikum.
-
-## 2.8 Hal yang sebaiknya tidak dilakukan di Modul 0
-
-- Tidak meminta 50 mahasiswa memperkenalkan diri satu per satu.
-- Tidak meminta semua kelompok mempresentasikan pembagian peran.
-- Tidak mengajarkan tutorial Jira mendalam; cukup demonstrasi akses dan alur dasar. Tutorial teknis berada di Modul 1.
-- Tidak membahas teori PMBOK secara mendalam; materi tersebut berada di Modul 1.
-- Tidak melakukan konsultasi proyek pada sesi orientasi.
-- Tidak memaksakan semua masalah administratif selesai pada hari yang sama jika dapat ditangani melalui tenggat tindak lanjut.
-
-## 2.9 Artefak pendukung Modul 0
-
-1. **FAQ/Quick Reference:** jawaban ringkas tentang perubahan anggota, konsultasi, akun Jira, progres modul, demo, presensi, dan sanksi.
-2. **Formulir data kelompok:** satu pengajuan per kelompok.
-3. **Checklist kesiapan kelompok:** pemeriksaan aturan, peran, website, dan akun Jira.
-4. **Lembar rekap asisten:** nomor kelompok, jumlah anggota, validitas pembagian peran, status Jira, status website, catatan, asisten pemeriksa, dan status akhir.
-5. **Slide briefing dan rundown:** digunakan agar kedua asisten menyampaikan informasi yang sama.
+Catatan di atas merupakan rekomendasi konsistensi dan penyuntingan. Jangan mengubah ketentuan Modul 1 secara sepihak ketika menulis Modul 2–3; minta arahan instruktur bila keputusan kurikulum belum ditetapkan.
 
 ---
 
-# 3. Rencana Pengembangan Modul 2
-
-## 3.1 Identitas dan fokus
+## 3. Benang merah pembelajaran Modul 1–3
 
-**Judul lama dipertahankan:** `COST ESTIMATION & PRODUCT BACKLOG`
-
-Modul 2 melanjutkan hasil inisiasi Modul 1. Business Case dan Project
-Charter menjadi dasar untuk memperkirakan usaha/biaya serta menguraikan
-kebutuhan produk ke dalam Epic dan User Story. Backlog awal yang mungkin
-sudah dibuat di Jira pada Modul 1 dikembangkan, bukan dibuat sebagai
-proyek baru.
+| Tahap | Pertanyaan utama | Artefak/hasil | Dipakai oleh modul berikutnya |
+|---|---|---|---|
+| **Modul 1 — Inisiasi Proyek & Pengaturan Jira (Versi 2.1)** | Mengapa proyek perlu dibuat, siapa yang berkepentingan, dan apa mandat awalnya? | Business Case, Project Charter, In-Scope/Out-of-Scope, identifikasi stakeholder (bila ditetapkan sebagai output), tim 4–5 orang, Jira Scrum Company-managed, serta backlog awal (minimal 1 Epic + Story sesuai rubrik saat ini) | Modul 2 memvalidasi batas proyek, mengembangkan backlog awal menjadi struktur kebutuhan yang lebih lengkap, dan membuat estimasi awal usaha/biaya. |
+| **Modul 2 — Cost Estimation & Product Backlog** | Apa saja yang perlu dibuat, seberapa besar perkiraan usaha/biayanya, dan bagaimana kebutuhan dipecah? | Asumsi KLOC, hasil COCOMO, estimasi biaya awal, minimal 3 Epics dan 10 User Stories, Acceptance Criteria, backlog Jira | Modul 3 memakai User Stories dan prioritas dari Modul 2 sebagai bahan Planning Poker dan pemilihan Sprint Backlog. |
+| **Modul 3 — Sprint Planning & Scheduling** | Pekerjaan mana yang paling bernilai dan realistis dikerjakan dalam satu Sprint? | Story Points, hasil Planning Poker, Sprint Goal, Sprint Backlog, Sprint 1 Active di Jira | Modul 4 dapat memakai User Stories, Acceptance Criteria, dan Sprint Goal untuk menentukan alur serta prototipe yang perlu divalidasi. |
 
-## 3.2 Materi lama yang dipertahankan
+**Alur ringkas:** Business Case → Project Charter dan batas In-Scope/Out-of-Scope → identifikasi stakeholder serta backlog awal di Jira → estimasi makro biaya/usaha dan pengembangan Epic/User Story di Modul 2 → Story Points relatif → prioritas, dependensi, dan kapasitas → Sprint Goal dan Sprint Backlog di Modul 3.
 
-Berdasarkan daftar isi Modul 2 lama, pertahankan dua kelompok materi
-berikut.
+---
 
-### A. THE SCIENCE OF ESTIMATION (COCOMO)
-
--   1.1 Understanding Software Estimation.
--   1.2 Determining the Project Mode.
--   1.3 The COCOMO Formula.
--   1.4 Case Study: The Library System.
--   Pemilihan mode Organic, Semi-Detached, dan Embedded.
--   Rumus serta tabel koefisien COCOMO untuk menghitung Effort, Time,
-    dan People.
--   Studi kasus Library System dan contoh perhitungannya.
-
-### B. AGILE REQUIREMENTS ENGINEERING
-
--   2.1 Agile Requirement Hierarchy in Jira.
--   2.2 Writing User Stories for Practicum Projects.
--   2.3 Acceptance Criteria and Definition of Done.
--   Hierarki Epic dan User Story pada Jira.
--   Format User Story:
-    `As a [Role], I want to [Action], so that [Benefit]`.
--   Prinsip INVEST.
--   Acceptance Criteria dan contoh penerapannya.
--   Tutorial atau langkah Jira yang sudah ada dan masih sesuai dengan
-    versi Jira yang digunakan.
-
-### C. Aktivitas dan penilaian
-
--   Activity 1: Practicum -- Planning and Guided Setup.
--   Activity 2: Assignment -- Digital Execution and Demonstration.
--   Assessment Rubric.
-
-Pertahankan dua aktivitas dan keluaran pokoknya. Perbaiki instruksi jika
-terdapat ketidaksesuaian antara target modul, aktivitas, dan rubrik.
-
-## 3.3 Materi yang ditambahkan
-
-### A. Pengantar: From Project Initiation to Planning `[baru, singkat]`
-
-Jelaskan hubungan artefak Modul 1 dengan pekerjaan Modul 2:
-
--   Business Case menjelaskan masalah, kebutuhan bisnis, manfaat, dan
-    alasan proyek dilakukan.
--   Project Charter memberi otorisasi serta batas awal proyek, termasuk
-    tujuan dan In-Scope/Out-of-Scope.
--   Stakeholder Analysis/Mapping digunakan sebagai masukan untuk
-    memahami pihak yang memberi kebutuhan, menerima manfaat, atau
-    memengaruhi keputusan.
--   Jira dan backlog awal dari Modul 1 dilanjutkan untuk mengembangkan
-    kebutuhan yang lebih lengkap.
--   Modul 2 mengubah informasi tersebut menjadi estimasi awal dan
-    Product Backlog yang lebih terstruktur.
-
-### B. Estimation Fundamentals and Uncertainty `[diperkaya]`
-
-Perjelas pengertian estimasi dan asumsi yang memengaruhi hasilnya
-sebelum mahasiswa menghitung COCOMO. Bahas secara ringkas bahwa estimasi
-merupakan perkiraan berdasarkan informasi yang tersedia dan dapat
-berubah ketika informasi proyek bertambah.
-
-Hal yang dapat ditambahkan: - Perbedaan effort, duration, people, dan
-cost. - Asumsi estimasi dan sumber ketidakpastian. - Keterbatasan hasil
-estimasi awal; hasil bukan angka pasti. - Catatan bahwa COCOMO yang
-digunakan di modul merupakan pendekatan estimasi berbasis ukuran
-perangkat lunak/KLOC.
-
-Jangan mengubah rumus COCOMO atau menambahkan metode estimasi lain tanpa
-kebutuhan yang jelas.
-
-### C. From Effort Estimation to Project Budget `[baru]`
-
-Hubungkan hasil Effort/Person-Month dari COCOMO dengan estimasi biaya
-tenaga kerja.
-
-Materi yang dapat dimasukkan: - Pengertian biaya tenaga kerja proyek. -
-Asumsi tarif biaya per Person-Month. - Perhitungan estimasi biaya awal
-berdasarkan hasil Effort. - Asumsi dan batasan perhitungan biaya. -
-Pengantar *Cost Baseline* sebagai acuan biaya yang disetujui untuk
-dibandingkan dengan realisasi. - Pengantar *Contingency Reserve* sebagai
-cadangan untuk risiko yang telah diidentifikasi, jika memang digunakan
-dalam skenario praktikum.
-
-Gunakan contoh angka yang jelas dan nyatakan bahwa tarif tenaga kerja
-merupakan asumsi pembelajaran, bukan standar gaji yang berlaku umum.
-
-### D. From Project Charter to Product Backlog `[baru, singkat]`
-
-Jelaskan keterlacakan kebutuhan: - Tujuan dan batas ruang lingkup dalam
-Project Charter menjadi acuan pengembangan kebutuhan. - Kebutuhan atau
-kapabilitas besar diuraikan menjadi Epic. - Epic diuraikan menjadi User
-Story. - User Story dapat dipecah menjadi Task/Sub-task jika
-diperlukan. - Setiap User Story harus memiliki nilai/manfaat yang dapat
-dijelaskan dan tetap berada dalam batas proyek.
-
-Tidak perlu membuat WBS formal baru jika tidak termasuk tugas lama.
-
-## 3.4 Materi lama yang perlu disesuaikan
-
-1.  **Acceptance Criteria dan Definition of Done:** jelaskan
-    perbedaannya. Acceptance Criteria merupakan kondisi penerimaan untuk
-    suatu User Story, sedangkan Definition of Done merupakan standar
-    umum yang harus dipenuhi agar pekerjaan/increment dinyatakan
-    selesai.
-2.  **Target backlog:** samakan seluruh bagian modul. Modul lama
-    memiliki target minimal 3 Epic dan 10 User Story pada Module
-    Targets/rubrik, tetapi Activity 2 menyebut minimal 1 Epic beserta
-    Stories. Gunakan target minimal 3 Epic dan 10 User Story jika itu
-    tetap menjadi ketentuan resmi.
-3.  **Hubungan dengan Modul 1:** backlog awal Modul 1 dikembangkan di
-    Modul 2. Jangan meminta mahasiswa membuat workspace atau proyek Jira
-    baru.
-4.  **Istilah dan field Jira:** pastikan nama field dan tampilan sesuai
-    dengan proyek Scrum Company-managed yang digunakan praktikum.
-
-## 3.5 Rekomendasi struktur Modul 2
-
-1.  **Pendahuluan**
-2.  **The Science of Estimation (COCOMO)**
-    -   2.1 Understanding Software Estimation `[diperkaya]`
-    -   2.2 Determining the Project Mode `[dipertahankan]`
-    -   2.3 The COCOMO Formula `[dipertahankan]`
-    -   2.4 Case Study: The Library System `[dipertahankan]`
-    -   2.5 From Effort Estimation to Project Budget `[baru]`
-3.  **Agile Requirements Engineering**
-    -   Pengantar: From Project Charter to Product Backlog
-        `[baru, singkat]`
-    -   3.1 Agile Requirement Hierarchy in Jira `[dipertahankan]`
-    -   3.2 Writing User Stories for Practicum Projects
-        `[dipertahankan]`
-    -   3.3 Acceptance Criteria and Definition of Done
-        `[dipertahankan, diperjelas]`
-4.  **Practicum Activities & Worksheets**
-    -   Activity 1: Practicum -- Planning and Guided Setup
-        `[dipertahankan, diperjelas]`
-    -   Activity 2: Assignment -- Digital Execution and Demonstration
-        `[dipertahankan, diselaraskan]`
-5.  **Assessment Rubric** `[dipertahankan, diselaraskan]`
-
-Struktur ini merupakan rekomendasi penataan. Jika penomoran atau susunan
-pada dokumen kerja berbeda, sesuaikan tanpa menghilangkan materi lama.
-
-## 3.6 Aktivitas dan keluaran Modul 2
-
-**Activity 1 --- Practicum: Planning and Guided Setup**
-
-Pertahankan kegiatan: - Strategic Breakdown. - COCOMO Exploration. -
-Initial Requirement Drafting.
-
-Gunakan Business Case, Project Charter, dan batas ruang lingkup Modul 1
-sebagai masukan. Gunakan Epic/User Story awal dari Jira jika sudah
-tersedia. Tambahkan lembar kerja yang mencatat asumsi KLOC, pemilihan
-mode, Effort, Time, People, asumsi tarif Person-Month, estimasi biaya,
-serta risiko/asumsi utama.
-
-**Activity 2 --- Assignment: Digital Execution and Demonstration**
-
-Pertahankan kegiatan finalisasi backlog di Jira dan demonstrasi hasil.
-Pastikan: - Minimal 3 Epic dan 10 User Story jika target tersebut tetap
-menjadi ketentuan resmi. - Hubungan Epic--Story benar. - User Story
-mengikuti format yang ditetapkan dan menggunakan perspektif pengguna. -
-User Story memiliki Acceptance Criteria. - Hasil COCOMO dan asumsi biaya
-dapat dijelaskan.
-
-**Keluaran akhir yang disarankan:** 1. Lembar perhitungan COCOMO beserta
-asumsi. 2. Estimasi biaya awal beserta dasar perhitungannya. 3. Product
-Backlog di Jira yang berisi Epic dan User Story sesuai target. 4.
-Acceptance Criteria untuk User Story. 5. Penjelasan keterkaitan backlog
-dengan Business Case dan Project Charter.
-
-------------------------------------------------------------------------
-
-# 4. Rencana Pengembangan Modul 4
-
-## 4.1 Identitas dan fokus
-
-**Tema yang dipertahankan berdasarkan rencana modul:**
-`PROTOTYPING WITH FIGMA` atau perancangan dan validasi prototipe UI/UX.
-
-Modul 4 melanjutkan hasil Modul 2 dan Modul 3. User Story, Acceptance
-Criteria, Sprint Goal, dan Sprint Backlog menjadi dasar dalam menentukan
-alur pengguna serta merancang prototipe. Prototipe digunakan untuk
-memeriksa apakah rancangan solusi sudah sesuai dengan kebutuhan sebelum
-pengembangan lebih lanjut.
-
-**Catatan:** Karena PDF Modul 4 lama belum tersedia, daftar materi lama
-di bawah belum dapat dipastikan terhadap daftar isi dan halaman aslinya.
-Cocokkan seluruh poin dengan modul lama sebelum mengunci struktur.
-
-## 4.2 Materi lama yang perlu dipertahankan
-
-Berdasarkan catatan perencanaan sebelumnya, pertahankan materi teknis
-Figma yang sudah ada, terutama: - Pengenalan dan navigasi dasar Figma. -
-Pembuatan atau pengaturan Frame. - Perancangan elemen antarmuka. -
-Penggunaan komponen/elemen desain yang memang sudah diajarkan. -
-Pembuatan interaksi atau tautan antarhalaman/frame. - Tutorial pembuatan
-prototipe dan aktivitas praktik yang sudah ada. - Activity, lembar
-kerja, serta rubrik lama setelah diverifikasi pada PDF Modul 4.
-
-Jangan menghapus tutorial teknis Figma untuk menggantinya dengan teori
-manajemen proyek.
-
-## 4.3 Materi yang ditambahkan
-
-### A. Prototype as Early Quality Validation `[baru]`
-
-Jelaskan fungsi prototipe sebagai sarana memeriksa rancangan sebelum
-implementasi perangkat lunak dilakukan lebih jauh.
-
-Pokok bahasan: - Prototipe sebagai representasi awal dari solusi yang
-direncanakan. - Prototipe membantu memeriksa kesesuaian rancangan dengan
-kebutuhan pengguna. - Validasi lebih awal dapat menemukan masalah alur
-atau kebutuhan sebelum biaya perubahan menjadi lebih besar. - Hubungkan
-dengan *Delivery Performance Domain* PMBOK 7: fokus pada hasil/produk
-yang memenuhi kebutuhan dan memberikan nilai. - Hubungkan dengan
-*Uncertainty Performance Domain*: prototipe dapat membantu mengurangi
-ambiguitas atau ketidakjelasan kebutuhan.
-
-Hindari menyatakan bahwa prototipe Figma sendiri sudah membuktikan
-kualitas seluruh aplikasi. Prototipe memvalidasi aspek rancangan dan
-alur yang direpresentasikan; kualitas implementasi tetap memerlukan
-pengujian.
-
-### B. From User Stories to User Flow `[penguatan/pengembangan]`
-
-Jelaskan bagaimana kebutuhan dari Modul 2 dan Sprint Backlog Modul 3
-diterjemahkan menjadi alur interaksi pengguna.
-
-Pokok bahasan: - Pilih User Story yang menjadi fokus rancangan. -
-Gunakan Acceptance Criteria sebagai acuan perilaku yang perlu
-ditunjukkan. - Identifikasi langkah pengguna dari awal hingga tujuan
-tercapai. - Gambarkan perpindahan halaman dan keputusan pengguna. -
-Periksa apakah alur mendukung Sprint Goal.
-
-### C. Stakeholder Review and Prototype Approval `[baru]`
-
-Tambahkan sesi peninjauan prototipe oleh stakeholder/klien.
-
-Pokok bahasan: - Menyiapkan skenario demonstrasi berdasarkan User
-Story. - Menunjukkan alur prototipe kepada klien. - Mengumpulkan masukan
-dan mencatat temuan. - Mengelompokkan masukan: kesalahan/ketidaksesuaian
-kebutuhan, usulan perubahan, dan preferensi desain. - Mendokumentasikan
-keputusan atau persetujuan stakeholder. - Menjelaskan bahwa perubahan
-yang memengaruhi ruang lingkup atau prioritas perlu dikomunikasikan dan
-ditinjau dampaknya.
-
-Jangan menganggap semua masukan harus langsung diterapkan. Tim perlu
-memeriksa kesesuaian dengan kebutuhan, ruang lingkup, dan prioritas
-proyek.
-
-## 4.4 Materi lama yang perlu disesuaikan
-
-1.  **Interactive User Flow:** fokuskan penilaian pada kelogisan dan
-    kelengkapan alur pengguna, bukan hanya estetika, warna, atau
-    dekorasi tampilan.
-2.  **Keterlacakan desain:** setiap layar/alur yang dibuat sebaiknya
-    dapat dikaitkan dengan User Story dan Acceptance Criteria.
-3.  **Sesi presentasi:** jika sudah ada presentasi desain, perjelas
-    bahwa sesi tersebut digunakan untuk memperoleh umpan balik/validasi
-    stakeholder dan mencatat keputusan.
-4.  **Istilah prototipe:** bedakan wireframe, high-fidelity design, dan
-    interactive prototype jika istilah tersebut memang digunakan dalam
-    materi lama. Jangan memasukkan semua istilah jika tidak dibutuhkan
-    oleh tingkat praktikum.
-
-## 4.5 Rekomendasi struktur Modul 4
-
-Struktur berikut bersifat usulan dan harus dicocokkan dengan daftar isi
-Modul 4 lama.
-
-1.  **Pendahuluan**
-2.  **Prototype and Early Quality Validation** `[baru]`
-    -   Tujuan prototipe dalam pengembangan perangkat lunak.
-    -   Hubungan prototipe dengan validasi kebutuhan dan pengurangan
-        ambiguitas.
-3.  **User Flow and Interface Design**
-    `[materi lama dipertahankan, diperkuat]`
-    -   Menurunkan User Story menjadi alur pengguna.
-    -   Menentukan layar dan interaksi.
-    -   Dasar perancangan antarmuka.
-4.  **Prototyping with Figma** `[tutorial lama dipertahankan]`
-    -   Frame dan pengaturan halaman.
-    -   Perancangan elemen antarmuka.
-    -   Interaksi dan navigasi prototipe.
-    -   Pengujian alur prototipe.
-5.  **Stakeholder Review and Prototype Approval** `[baru]`
-6.  **Practicum Activities & Worksheets**
-    `[aktivitas lama dipertahankan dan diselaraskan]`
-7.  **Assessment Rubric** `[rubrik lama dipertahankan dan diselaraskan]`
-
-## 4.6 Aktivitas dan keluaran Modul 4
-
-Pertahankan aktivitas praktik Figma yang sudah ada setelah memeriksa PDF
-aslinya. Jika belum terdapat kegiatan validasi stakeholder, tambahkan
-sesi singkat untuk mempresentasikan prototipe dan mencatat masukan
-klien.
-
-**Keluaran yang disarankan:** 1. User flow yang diturunkan dari User
-Story terpilih. 2. Rancangan antarmuka/prototipe Figma. 3. Prototipe
-interaktif yang dapat dicoba sesuai skenario. 4. Catatan umpan balik
-stakeholder dan keputusan revisi. 5. Bukti keterkaitan layar/alur dengan
-User Story dan Acceptance Criteria.
-
-------------------------------------------------------------------------
-
-# 5. Rencana Pengembangan Modul 6
-
-## 5.1 Identitas dan fokus
-
-**Fokus Modul 6 lama yang ditemukan:** `NON-FUNCTIONAL TESTING` dan
-`PERFORMANCE TESTING`.
-
-Modul 6 menguji kualitas non-fungsional aplikasi web atau mobile yang
-telah dikembangkan. Modul ini menggunakan hasil proyek dari modul
-sebelumnya sebagai objek pengujian. Jangan mengubahnya menjadi modul
-Sprint Report tanpa keputusan resmi, karena isi Modul 6 lama yang
-diperiksa berfokus pada pengujian non-fungsional dan performance
-testing.
-
-## 5.2 Materi lama yang dipertahankan
-
-Berdasarkan daftar isi Modul 6 lama, pertahankan:
-
-### A. Concept of Non-Functional Testing
-
--   1.1 Functional vs Non-Functional Testing.
--   1.2 Types of Non-Functional Testing:
-    -   1.2.1 Performance Testing.
-    -   1.2.2 Security Testing.
-    -   1.2.3 Accessibility Testing.
-    -   1.2.4 Code Maintainability (Static Analysis).
-    -   1.2.5 Compatibility Testing.
-    -   1.2.6 Usability Testing.
-
-Pertahankan penjelasan perbedaan pengujian fungsional dan non-fungsional
-serta pengenalan atribut kualitas perangkat lunak tersebut.
-
-### B. Performance Testing Tools and Implementation
-
--   2.1 Web Performance Testing.
-    -   2.1.1 Pingdom.
-    -   2.1.2 Lighthouse.
--   2.2 Mobile Performance Testing with Apptim.
-
-Pertahankan tutorial alat dan prosedur yang sudah tersedia, termasuk: -
-Pingdom untuk pengujian website yang sudah dapat diakses melalui URL
-publik/hosting. - Lighthouse untuk pengujian halaman web, termasuk
-aplikasi yang berjalan secara lokal. - Apptim untuk pengujian performa
-aplikasi mobile. - Pencatatan metrik, interpretasi hasil, dan
-dokumentasi tangkapan layar.
-
-### C. Aktivitas dan penilaian
-
--   Practicum Activities and Worksheet.
--   A. Pre-Lab.
--   B. Lab Session.
--   Assessment Rubric.
-
-Pertahankan pemisahan Pre-Lab dan Lab Session serta pembedaan prosedur
-berdasarkan jenis proyek web atau mobile.
-
-## 5.3 Materi yang ditambahkan
-
-### A. Non-Functional Quality in Project Delivery `[baru, singkat]`
-
-Berikan pengantar yang menghubungkan pengujian non-fungsional dengan
-kualitas hasil proyek.
-
-Pokok bahasan: - Fungsi aplikasi yang berjalan benar belum tentu
-menjamin kualitas penggunaan yang baik. - Atribut kualitas seperti
-performa, keamanan, aksesibilitas, kompatibilitas, maintainability, dan
-usability. - Hubungan pengujian dengan kebutuhan dan ekspektasi
-pengguna. - Hubungkan dengan *Delivery Performance Domain* PMBOK 7:
-hasil proyek perlu memenuhi kebutuhan dan kriteria kualitas yang
-relevan.
-
-Bagian ini menjadi pengantar, bukan pengganti penjelasan teknis yang
-sudah ada.
-
-### B. Test Planning and Evidence `[baru/penguatan]`
-
-Sebelum menjalankan alat, mahasiswa perlu menetapkan apa yang diuji dan
-bukti apa yang dikumpulkan.
-
-Pokok bahasan: - Menentukan aplikasi/halaman/fitur yang diuji. -
-Menentukan jenis pengujian yang relevan. - Menentukan alat sesuai
-platform dan kondisi aplikasi. - Mencatat kondisi pengujian agar hasil
-dapat dipahami. - Mengumpulkan tangkapan layar, metrik, dan temuan. -
-Membedakan hasil pengamatan dengan kesimpulan.
-
-Jangan mewajibkan seluruh jenis pengujian untuk semua proyek apabila
-alat atau platform tidak mendukungnya. Modul lama sudah membedakan
-pengujian web dan mobile.
-
-### C. Analysis of Results and Improvement Recommendation `[diperkaya]`
-
-Perkuat cara mahasiswa menafsirkan hasil, bukan hanya mengambil
-screenshot.
-
-Pokok bahasan: - Membaca metrik yang dihasilkan alat. - Mengidentifikasi
-masalah atau bottleneck yang terlihat dari hasil. - Menjelaskan dampak
-temuan terhadap pengguna. - Menentukan rekomendasi perbaikan yang
-relevan. - Menyatakan keterbatasan pengujian dan kondisi saat pengujian
-dilakukan.
-
-### D. Testing Findings and Project Evaluation `[baru, singkat]`
-
-Tambahkan ringkasan evaluasi hasil pengujian sebagai bagian penutup
-proyek: - Temuan yang memenuhi atau belum memenuhi harapan. - Masalah
-yang perlu ditangani. - Rekomendasi prioritas perbaikan. - Status tindak
-lanjut, jika ada. - Ringkasan kualitas berdasarkan bukti yang tersedia.
-
-Jangan menyatakan aplikasi telah sepenuhnya aman atau berkualitas hanya
-berdasarkan satu alat atau satu jenis pengujian.
-
-## 5.4 Materi lama yang perlu disesuaikan
-
-1.  **Cakupan pengujian:** modul lama mengenalkan beberapa jenis
-    non-functional testing, tetapi kegiatan praktik utamanya dibatasi
-    pada page speed testing untuk web dan mobile performance testing
-    dengan Apptim. Tegaskan perbedaan antara jenis pengujian yang
-    dipelajari secara konseptual dan jenis yang benar-benar wajib
-    dilakukan.
-2.  **Pemilihan alat:** pertahankan Pingdom, Lighthouse, dan Apptim
-    sesuai jenis proyek serta kondisi aplikasi. Periksa kembali
-    ketersediaan, nama menu, dan prosedur alat ketika modul final
-    disusun.
-3.  **Pre-Lab:** instruksi lama menyebut situs yang berbeda untuk NIM
-    ganjil/genap, tetapi nama situs yang tertulis tampak berulang/tidak
-    konsisten. Verifikasi ketentuan pembagian situs dengan pengelola
-    praktikum sebelum menerbitkan modul.
-4.  **Lab Session:** pastikan mahasiswa menguji proyek web/mobile milik
-    tim sendiri dan menyertakan tautan dokumentasi proyek sesuai
-    template.
-5.  **Rubrik:** pertahankan bobot lama:
-    -   Analysis of Testing Results: 40%.
-    -   Understanding and Fluency in Demo Presentation: 35%.
-    -   Completeness of Documentation: 25%.
-
-    Perjelas indikator analisis agar mencakup interpretasi metrik,
-    identifikasi masalah, kesimpulan, dan rekomendasi. Jangan mengubah
-    bobot tanpa persetujuan pengelola praktikum.
-
-## 5.5 Rekomendasi struktur Modul 6
-
-1.  **Pendahuluan**
-2.  **Concept of Non-Functional Testing**
-    `[dipertahankan, diberi pengantar kualitas]`
-    -   2.1 Functional vs Non-Functional Testing `[dipertahankan]`
-    -   2.2 Types of Non-Functional Testing `[dipertahankan]`
-        -   Performance Testing
-        -   Security Testing
-        -   Accessibility Testing
-        -   Code Maintainability (Static Analysis)
-        -   Compatibility Testing
-        -   Usability Testing
-3.  **Performance Testing Tools and Implementation** `[dipertahankan]`
-    -   3.1 Web Performance Testing
-        -   Pingdom
-        -   Lighthouse
-    -   3.2 Mobile Performance Testing with Apptim
-4.  **Test Planning, Evidence, and Result Analysis** `[baru/diperkaya]`
-    -   Menentukan objek dan kondisi pengujian.
-    -   Mengumpulkan bukti dan metrik.
-    -   Menganalisis temuan dan menyusun rekomendasi.
-5.  **Practicum Activities and Worksheet** `[dipertahankan, diperjelas]`
-    -   Pre-Lab.
-    -   Lab Session.
-6.  **Assessment Rubric** `[dipertahankan, indikator diperjelas]`
-
-Struktur ini adalah usulan penataan. Pertahankan tutorial alat yang
-sudah ada dan sesuaikan penomoran dengan naskah final.
-
-## 5.6 Aktivitas dan keluaran Modul 6
-
-**Pre-Lab** - Pertahankan latihan berdasarkan jenis proyek sebagaimana
-ketentuan modul lama. - Web-based project: gunakan alat yang ditentukan
-untuk situs pembanding dan analisis hasil. - Mobile-based project:
-gunakan Apptim untuk aplikasi yang ditentukan. - Pastikan daftar situs,
-pembagian NIM, dan instruksi alat telah diverifikasi.
-
-**Lab Session** - Uji proyek web/mobile milik tim. - Untuk web: gunakan
-Pingdom jika aplikasi sudah di-hosting atau Lighthouse jika masih
-berjalan secara lokal, sesuai instruksi modul. - Untuk mobile: gunakan
-Apptim. - Catat hasil, metrik, screenshot, temuan, dan rekomendasi. -
-Sertakan tautan dokumentasi proyek pada template yang disediakan.
-
-**Keluaran akhir yang disarankan:** 1. Bukti proses pengujian. 2. Hasil
-metrik dari alat yang digunakan. 3. Analisis performa dan/atau temuan
-non-fungsional yang memang diuji. 4. Identifikasi masalah atau
-bottleneck. 5. Kesimpulan dan rekomendasi perbaikan. 6. Tautan
-dokumentasi proyek web/mobile.
-
-------------------------------------------------------------------------
-
-# 6. Hal yang harus dijaga lintas modul
-
-## 6.1 Konsistensi artefak
-
--   Modul 2 menggunakan Business Case, Project Charter, dan Jira dari
-    Modul 1.
--   Modul 3 menggunakan Product Backlog, User Story, dan Acceptance
-    Criteria dari Modul 2.
--   Modul 4 menggunakan User Story, Acceptance Criteria, Sprint Goal,
-    dan Sprint Backlog dari Modul 3.
--   Modul 6 menguji aplikasi yang telah dikembangkan dan
-    didokumentasikan pada tahapan sebelumnya.
-
-## 6.2 Konsistensi istilah
-
-Gunakan istilah secara konsisten: - Business Case. - Project Charter. -
-Stakeholder. - Epic. - User Story. - Acceptance Criteria. - Definition
-of Done. - Product Backlog. - Story Points. - Sprint Goal. - Sprint
-Backlog. - Prototype. - User Flow. - Functional Testing. -
-Non-Functional Testing. - Performance Testing.
-
-## 6.3 Konsistensi format modul
-
-Usahakan seluruh modul memiliki pola: 1. Pendahuluan: Objectives, Module
-Targets, Preparation, Keywords. 2. Pengantar hubungan dengan modul
-sebelumnya. 3. Materi konsep. 4. Tutorial atau implementasi alat bila
-diperlukan. 5. Practicum Activities & Worksheets. 6. Assessment Rubric.
-
-## 6.4 Penanda perubahan pada dokumen kerja
-
-Gunakan penanda berikut ketika menyusun atau mengulas naskah: -
-`[DIPERTAHANKAN]` --- materi berasal dari modul lama dan substansinya
-tetap. - `[DITAMBAHKAN]` --- konsep atau subbab baru. - `[DISESUAIKAN]`
---- materi lama diperjelas, diperbaiki, atau diperluas penerapannya. -
-`[PERLU VERIFIKASI]` --- bagian yang sumbernya belum tersedia atau
-ketentuannya belum pasti.
-
-Penanda ini hanya untuk proses penyusunan. Hapus atau ubah menjadi
-catatan editorial sebelum modul diterbitkan.
-
-------------------------------------------------------------------------
-
-# 7. Ringkasan keputusan untuk penyusun
-
-  ------------------------------------------------------------------------------
-  Modul             Fokus yang wajib  Tambahan utama          Tingkat perubahan
-                    dipertahankan                             yang disarankan
-  ----------------- ----------------- ----------------------- ------------------
-  2                 COCOMO, mode      Penghubung Project      Revisi konseptual
-                    proyek, rumus,    Charter--Backlog,       dengan struktur
-                    studi kasus,      asumsi/ketidakpastian   lama tetap menjadi
-                    Epic, User Story, estimasi, estimasi      dasar
-                    INVEST,           biaya, Cost Baseline    
-                    Acceptance        dan Contingency Reserve 
-                    Criteria, Jira    secara proporsional     
-                    backlog, dua                              
-                    aktivitas dan                             
-                    rubrik                                    
-
-  4                 Tutorial dasar    Prototipe sebagai       Pertahankan
-                    Figma dan         validasi awal,          praktik Figma,
-                    pembuatan         keterlacakan User       perkuat konsep dan
-                    prototipe yang    Story--User             validasi
-                    ada pada modul    Flow--Acceptance        
-                    lama (perlu       Criteria, stakeholder   
-                    dicocokkan dengan review/approval         
-                    PDF)                                      
-
-  6                 Functional vs     Perencanaan pengujian,  Revisi
-                    Non-Functional    bukti pengujian,        ringan/penguatan
-                    Testing, jenis    analisis hasil,         analisis; jangan
-                    pengujian,        rekomendasi dan         mengubah fokus
-                    Pingdom,          evaluasi temuan         menjadi Sprint
-                    Lighthouse,                               Reporting
-                    Apptim, Pre-Lab,                          
-                    Lab Session,                              
-                    rubrik 40/35/25                           
-  ------------------------------------------------------------------------------
-
-**Arahan akhir:** Pertahankan materi lama yang masih digunakan dalam
-praktik. Tambahkan konsep untuk menjelaskan alasan dan hubungan
-antarpekerjaan. Perubahan harus membuat mahasiswa memahami tujuan
-aktivitas, mampu melaksanakannya, dan dapat menjelaskan hasilnya---tanpa
-membuat setiap modul menjadi terlalu teoritis atau memutus kesinambungan
-proyek.
-
-
-# 7. Daftar keputusan dan hal yang wajib dikonfirmasi
-
-Gunakan daftar ini sebelum seluruh modul dinyatakan final. Jangan mengisi bagian yang belum pasti dengan asumsi.
-
-| Isu | Kondisi yang diketahui | Tindakan |
-|---|---|---|
-| Ukuran kelompok | Modul 0 v1.0: tepat 3 orang; Modul 1 terbaru: 4–5 orang. | Perbarui Modul 0 menjadi 4–5 setelah pengesahan pengelola. |
-| Peran tim | Modul 1 terbaru menggunakan lima peran. | Samakan penyebutan di Modul 0 dan modul terkait. |
-| Modul 4 versi lama | PDF sumber belum tersedia saat rencana ini dibuat. | Audit PDF sebelum menetapkan materi lama yang dipertahankan. |
-| Modul 6 | PDF yang diperiksa fokus pada Non-Functional Testing dan Performance Testing. | Pertahankan fokus tersebut; koreksi plan lama yang menyebut Sprint Simulation & Reporting. |
-| Target Epic/User Story Modul 2 | Terdapat perbedaan antara Module Targets/rubrik dan Activity 2. | Konfirmasi target resmi; jangan diam-diam menganggap target 3 Epic dan 10 User Story final. |
-| Durasi dan kalender | Modul 0 lama menyebut Weeks 1–6 dan Weeks 7–12; Ramadan memiliki ketentuan sesi daring 60 menit. Rencana operasional baru mengasumsikan sesi orientasi 100 menit. | Konfirmasi kalender dan durasi resmi. Rundown 100 menit hanya berlaku bila durasi tersebut disahkan. |
-| Website praktikum | Modul 0 lama menyebut `https://mppl.codrihub.my.id`. | Verifikasi bahwa URL dan fitur masih aktif sebelum dicantumkan pada versi terbit. |
-| Sanksi | Modul 0 lama menyebut sanksi setelah dua ketidakhadiran tanpa alasan sah dan terdokumentasi. | Konfirmasi kesesuaian dengan kebijakan akademik dan prosedur klarifikasi yang berlaku. |
-
-## 8. Checklist finalisasi untuk penyusun setiap modul
-
-Sebelum mengirimkan modul untuk ditinjau, pastikan:
-
-- [ ] Isi modul sesuai fokus yang ditetapkan dalam peta Modul 0–6.
-- [ ] Materi lama yang dipertahankan benar-benar ditemukan pada PDF sumber.
-- [ ] Materi baru diberi alasan dan ditandai sebagai tambahan.
-- [ ] Istilah dan artefak konsisten dengan modul sebelum dan sesudahnya.
-- [ ] Tidak ada instruksi membuat ulang proyek/workspace/artefak yang seharusnya dilanjutkan.
-- [ ] Tujuan, target, materi, aktivitas, keluaran, dan rubrik saling konsisten.
-- [ ] Setiap aktivitas menyebutkan langkah, tools, hasil yang dikumpulkan, dan bukti yang diperlukan.
-- [ ] Nama menu/fitur aplikasi telah disesuaikan dengan versi tools yang digunakan atau diberi catatan jika dapat berubah.
-- [ ] Ketentuan administratif yang belum disahkan ditandai untuk konfirmasi, bukan ditulis sebagai keputusan final.
+## 4. Rencana pengembangan Modul 2
+
+### 4.1 Identitas dan fokus
+
+**Judul dipertahankan:** `MODULE 2 — COST ESTIMATION & PRODUCT BACKLOG`
+
+Fokus modul adalah melanjutkan Business Case, Project Charter, batas In-Scope/Out-of-Scope, workspace Jira, dan backlog awal (jika telah dibuat sesuai rubrik Modul 1 Versi 2.1) menjadi perkiraan usaha/biaya serta struktur kebutuhan produk yang lebih lengkap dan dapat dikelola di Jira. Modul ini menjadi jembatan dari **inisiasi** ke **perencanaan**. Gunakan kelompok 4–5 mahasiswa dan pembagian lima peran fungsional sesuai Modul 1 terbaru.
+
+### 4.2 Materi lama yang harus dipertahankan
+
+- *The Science of Estimation (COCOMO)*.
+- Pemilihan mode Organic, Semi-Detached, dan Embedded.
+- Rumus Effort, Time, dan People beserta tabel koefisien.
+- Studi kasus Library System.
+- *Agile Requirements Engineering*.
+- Hierarki Epic dan User Story pada Jira.
+- Format User Story `As a [Role], I want to [Action], so that [Benefit]`.
+- Prinsip INVEST.
+- Acceptance Criteria.
+- Activity 1 (practicum/guided setup), Activity 2 (assignment/digital execution), dan Assessment Rubric.
+
+### 4.3 Penguatan materi yang disarankan
+
+#### A. Pengantar: From Project Initiation to Planning `[baru — singkat]`
+
+Jelaskan hubungan input Modul 1 dan tujuan Modul 2:
+- Business Case menjelaskan masalah, kebutuhan bisnis, manfaat, serta alasan proyek dilakukan.
+- Project Charter memberi otorisasi dan batas awal proyek, termasuk tujuan dan In-Scope/Out-of-Scope.
+- Stakeholder Analysis/Mapping dapat membantu mengenali pihak yang menerima manfaat, memberi persetujuan, atau memengaruhi kebutuhan; gunakan artefak ini sebagai input jika benar-benar diwajibkan/dikumpulkan pada Modul 1.
+- Jira pada Modul 1 sudah disiapkan sebagai ruang kerja Scrum Company-managed. Apabila Activity 2 atau rubrik Modul 1 meminta backlog awal, lanjutkan dari Epic dan Stories awal tersebut.
+- Modul 2 menerjemahkan informasi tersebut menjadi perkiraan usaha/biaya dan kebutuhan produk yang lebih terstruktur.
+- Perencanaan bersifat *progressive elaboration*: tingkat detail dan akurasi estimasi meningkat ketika informasi bertambah.
+
+#### B. Estimation Fundamentals and Uncertainty `[baru — konsep pendamping COCOMO]`
+
+Tambahkan pemahaman bahwa estimasi adalah perkiraan kuantitatif atas effort, duration, cost, people, atau resources. Jelaskan:
+- Perbedaan *effort* (volume usaha), *duration* (rentang waktu kalender), *people* (kebutuhan tenaga), dan *cost* (nilai uang).
+- Estimasi awal memiliki rentang dan tingkat keyakinan yang lebih lebar karena kebutuhan, risiko, dan ukuran produk belum sepenuhnya diketahui.
+- Estimasi bukan janji angka pasti; asumsi dan sumber perkiraan harus dituliskan.
+- Secara umum terdapat pendekatan estimasi seperti analogous, parametric, dan bottom-up. COCOMO dipakai sebagai contoh estimasi parametrik berbasis KLOC.
+
+Jaga penjelasan ini tetap ringkas agar fokus utama tetap pada COCOMO yang telah ada.
+
+#### C. COCOMO I `[tetap — diperdalam]`
+
+Pertahankan teori, rumus, koefisien, dan studi kasus yang ada. Tambahkan:
+- Alasan memilih mode proyek dan bukti/asumsi yang mendukungnya.
+- Cara memperoleh perkiraan KLOC dari fitur atau modul, serta keterbatasan perkiraan sebelum kode dibuat.
+- Asumsi yang digunakan dan faktor yang dapat mengubah hasil.
+- Interpretasi hasil: Person-Month adalah total usaha, bukan durasi kalender; durasi dan rekomendasi jumlah orang dihitung terpisah.
+- Tegaskan bahwa hasil COCOMO adalah estimasi awal tingkat proyek dan perlu diperbarui ketika informasi/hasil aktual tersedia.
+
+Jangan mengganti COCOMO dengan metode lain dan jangan menghapus perhitungan yang sudah menjadi tugas lama.
+
+#### D. From Effort Estimate to Project Budget `[baru — perluasan dari studi kasus]`
+
+Kembangkan perhitungan biaya tenaga kerja yang sudah muncul di studi kasus:
+- Biaya tenaga kerja awal = Effort (Person-Month) × asumsi biaya tenaga kerja per Person-Month.
+- Jelaskan sumber asumsi tarif (misalnya asumsi gaji/biaya bulanan yang ditetapkan untuk latihan) dan keterbatasan angka tersebut.
+- Perkenalkan susunan anggaran PMBOK 7 secara konseptual: **Work Cost Estimates → Cost Baseline (termasuk Contingency Reserve) → Project Budget (ditambah Management Reserve)**.
+- *Contingency Reserve* berkaitan dengan respons terhadap risiko yang telah diidentifikasi/ketidakpastian yang direncanakan.
+- *Management Reserve* disediakan untuk pekerjaan tak terduga yang masih berada dalam lingkup proyek; pengelolaannya mengikuti tata kelola organisasi/sponsor.
+- Jangan menetapkan persentase cadangan sebagai aturan universal. Apabila latihan membutuhkan persentase sederhana, nyatakan bahwa angka tersebut adalah asumsi instruktur untuk studi kasus, bukan ketentuan baku PMBOK.
+
+Untuk level praktikum, cukup minta mahasiswa menunjukkan asumsi dan alasan perhitungan. Tidak perlu menambah tugas penganggaran kompleks.
+
+#### E. From Project Charter to Product Backlog `[baru — konsep penghubung]`
+
+Jelaskan bagaimana kebutuhan bisnis dan batas lingkup dari Charter diterjemahkan menjadi backlog:
+- Tema/kapabilitas besar dapat dipecah menjadi Epic, kemudian fitur/User Stories, lalu Task/Sub-task bila dibutuhkan.
+- Epic dan User Story harus dapat ditelusuri ke tujuan atau kebutuhan bisnis pada Business Case/Charter.
+- Product Backlog adalah daftar kebutuhan yang dapat diperinci dan diprioritaskan ulang; bukan daftar yang harus dianggap beku sejak awal.
+- In-Scope/Out-of-Scope tetap menjadi batas acuan untuk mencegah penambahan fitur tanpa pertimbangan dampaknya.
+
+Gunakan hierarki dan contoh Jira yang sudah ada. Tidak perlu meminta mahasiswa membuat WBS formal baru apabila hal tersebut tidak termasuk tugas lama.
+
+#### F. Acceptance Criteria vs Definition of Done `[revisi konseptual]`
+
+Modul 2 sudah memiliki subbab `Acceptance Criteria and Definition of Done`, tetapi uraian saat ini terutama memberi contoh Acceptance Criteria. Perjelas perbedaannya:
+- **Acceptance Criteria:** kondisi spesifik pada suatu User Story agar kebutuhan tersebut diterima.
+- **Definition of Done (DoD):** standar kualitas umum yang harus dipenuhi oleh hasil pekerjaan/increment sebelum dinyatakan selesai.
+
+Gunakan contoh sederhana dan konsisten dengan studi kasus. Hindari menyamakan Acceptance Criteria dan DoD.
+
+### 4.4 Struktur bab yang direkomendasikan
+
+Struktur ini menjaga urutan modul lama sambil menambah penghubung konsep:
+
+1. **THE SCIENCE OF ESTIMATION (COCOMO)**
+   - 1.1 Understanding Software Estimation and Uncertainty `[diperkaya]`
+   - 1.2 Determining the Project Mode `[tetap]`
+   - 1.3 The COCOMO Formula `[tetap]`
+   - 1.4 Case Study: The Library System `[tetap dan diperkaya]`
+   - 1.5 From Effort Estimation to Project Budget `[baru]`
+2. **AGILE REQUIREMENTS ENGINEERING**
+   - Pengantar: From Project Charter to Product Backlog `[baru, singkat]`
+   - 2.1 Agile Requirement Hierarchy in Jira `[tetap]`
+   - 2.2 Writing User Stories for Practicum Projects `[tetap]`
+   - 2.3 Acceptance Criteria and Definition of Done `[revisi konseptual]`
+
+### 4.5 Kegiatan praktikum dan penugasan
+
+**Pertahankan dua aktivitas yang sudah ada.** Jangan menggantinya dengan proyek atau deliverable baru.
+
+**Activity 1 — Practicum: Planning and Guided Setup**
+- Gunakan Business Case dan Project Charter dari Modul 1 Versi 2.1, termasuk batas In-Scope/Out-of-Scope yang telah disepakati.
+- Gunakan hasil Stakeholder Analysis/Mapping apabila artefak tersebut diwajibkan dan telah tersedia.
+- Gunakan Epic/User Stories awal dari Jira Modul 1 sebagai bahan pengembangan, bukan membuat proyek atau workspace baru.
+- Tetap lakukan Strategic Breakdown, COCOMO Exploration, dan Initial Requirement Drafting.
+- Perluas lembar kerja dengan kolom: alasan pemilihan mode, asumsi KLOC, Effort, Time, People, asumsi tarif Person-Month, biaya tenaga kerja, risiko utama, serta alasan cadangan biaya bila digunakan.
+- Minta mahasiswa menuliskan 1–2 asumsi/risiko yang paling memengaruhi estimasi.
+
+**Activity 2 — Assignment: Digital Execution and Demonstration**
+- Tetap finalisasi Epics dan User Stories di Jira.
+- Konsistenkan target **minimal 3 Epics dan 10 User Stories** di seluruh bagian modul.
+- Pastikan Stories tertaut pada Epic yang tepat, ditulis dari perspektif pengguna, memiliki prioritas, dan memiliki Acceptance Criteria.
+- Perjelas bahwa target Modul 2 (minimal 3 Epics dan 10 User Stories) merupakan backlog yang sudah dikembangkan dari backlog awal Modul 1 (rubrik Modul 1 saat ini menyebut minimal 1 Epic beserta Stories terkait).
+- Mahasiswa mempertahankan asumsi KLOC, hasil COCOMO, serta logika perkiraan biaya saat demonstrasi.
+
+**Keluaran akhir Modul 2:**
+1. Lembar estimasi COCOMO dan asumsi biaya awal.
+2. Struktur Jira berisi minimal 3 Epics dan 10 User Stories yang saling terhubung.
+3. Acceptance Criteria untuk User Stories yang dibuat.
+4. Penjelasan singkat hubungan Business Case/Charter dengan backlog.
+
+### 4.6 Koreksi konsistensi dan penilaian Modul 2
+
+Ada ketidaksesuaian di modul lama:
+- *Module Targets* menyebut minimal 3 Epics dan 10 User Stories.
+- *Activity 2* menyebut minimal 1 Epic dengan Stories terkait.
+- Rubric juga mengacu pada minimal 3 Epics dan 10 User Stories.
+
+Samakan instruksi Activity 2 dengan Module Targets dan Rubric: **minimal 3 Epics dan 10 User Stories**. Pertahankan pembobotan rubric yang ada (Individual 30%, Group 70%) kecuali ada arahan resmi lain. Tambahkan penilaian atas asumsi/rasional estimasi dan pemahaman AC vs DoD ke kriteria yang sudah tersedia, bukan dengan membuat kategori penilaian baru yang terlalu banyak.
+
+---
+
+## 5. Rencana pengembangan Modul 3
+
+### 5.1 Identitas dan fokus
+
+**Judul dipertahankan:** `MODULE 3 — SPRINT PLANNING & SCHEDULING`
+
+Fokus modul adalah mengubah backlog dan prioritas dari Modul 2 menjadi estimasi relatif dan rencana kerja satu Sprint. Modul ini menjadi jembatan dari **scope/backlog planning** ke **schedule planning adaptif**. Gunakan tim 4–5 mahasiswa dengan lima peran fungsional Modul 1; peran Planner memimpin estimasi dan perencanaan, sedangkan seluruh anggota yang mengerjakan/memahami pekerjaan ikut memberi estimasi.
+
+### 5.2 Materi lama yang harus dipertahankan
+
+- *The Art of Estimation (Story Points)*.
+- Pergeseran dari estimasi jam ke estimasi effort relatif.
+- Fibonacci Sequence dan Planning Poker.
+- Time-boxing.
+- Prioritization dan pemilihan item dari Product Backlog ke Sprint Backlog.
+- Operasional Jira: Create Sprint, konfigurasi Sprint, Start Sprint, dan Active Sprint Board.
+- Activity 1 (Planning Poker & Estimation), Activity 2 (Jira Sprint Setup & Activation), serta Assessment Rubric.
+
+### 5.3 Penguatan materi yang disarankan
+
+#### A. Two Levels of Estimation: COCOMO vs Story Points `[baru — penghubung Modul 2]`
+
+Jelaskan hubungan dan perbedaannya:
+- COCOMO pada Modul 2 memberikan estimasi makro tingkat proyek berdasarkan perkiraan ukuran perangkat lunak (KLOC), lalu menghitung effort, duration, dan staffing.
+- Story Points pada Modul 3 adalah estimasi relatif untuk membandingkan ukuran/effort User Story dalam konteks tim yang sama.
+- Story Points bersifat relatif dan tidak memiliki konversi universal ke jam, Person-Month, atau rupiah.
+- Hasil aktual Sprint dapat menjadi data untuk memperbarui prediksi pada iterasi berikutnya.
+
+Tujuannya bukan mengadu kedua metode, tetapi menunjukkan bahwa keduanya menjawab pertanyaan perencanaan yang berbeda.
+
+#### B. Story Points, Fibonacci, and Reference Story `[tetap — diperdalam]`
+
+Pertahankan definisi bahwa Story Points mempertimbangkan kombinasi kompleksitas, volume pekerjaan, dan ketidakpastian. Tambahkan:
+- Gunakan satu *reference story* yang dipahami tim untuk menjadi pembanding.
+- Jelaskan mengapa skala Fibonacci mengurangi kesan presisi palsu ketika ukuran pekerjaan semakin besar.
+- Konsistenkan daftar nilai di teori dan aktivitas. Teori memuat `1, 2, 3, 5, 8, 13`, sedangkan Activity 1 saat ini hanya menuliskan `1, 2, 3, 5, 8`. Gunakan daftar yang sama di keduanya atau jelaskan batas skala yang digunakan.
+- User Story yang terlalu besar atau terlalu tidak jelas perlu dipecah/diperjelas sebelum estimasi, bukan sekadar diberi angka besar.
+
+#### C. Planning Poker as Collaborative Estimation `[tetap — diperkuat]`
+
+Pertahankan proses estimasi mandiri, pengungkapan nilai secara bersamaan, pembahasan perbedaan, dan konsensus. Tambahkan peran diskusi: anggota yang memberi nilai tertinggi/rendah menjelaskan asumsi teknis atau ketidakpastian yang dilihat. Hasil diskusi harus meningkatkan pemahaman bersama, bukan sekadar memilih angka tengah.
+
+#### D. Capacity, Velocity, and Forecasting `[baru — penghubung penting]`
+
+Modul mencantumkan Velocity sebagai keyword dan menggunakan konsep kapasitas tim, tetapi belum menjelaskan cara memahaminya. Tambahkan uraian sederhana:
+- **Capacity** adalah ketersediaan nyata tim untuk Sprint tertentu (jumlah anggota, waktu efektif, jadwal kuliah, dan tanggung jawab lain).
+- **Velocity** adalah jumlah Story Points dari pekerjaan yang benar-benar selesai dan diterima dalam satu Sprint, berdasarkan cara pengukuran tim tersebut.
+- Pada Sprint pertama, tim belum memiliki velocity historis. Gunakan kapasitas dan pertimbangan realistis sebagai dasar pemilihan awal; jangan berpura-pura bahwa velocity sudah diketahui.
+- Setelah Sprint selesai, data hasil aktual dapat digunakan untuk memperbaiki perkiraan Sprint berikutnya.
+- Jangan menyatakan bahwa satu Story Point setara dengan sejumlah jam tertentu.
+
+Tidak perlu menambah perhitungan velocity kompleks pada modul ini; cukup memberi landasan untuk topik pengukuran di modul berikutnya.
+
+#### E. Time-boxing, Sprint Goal, and Adaptive Planning `[tetap — diperjelas]`
+
+Pertahankan durasi Sprint praktikum dua minggu sesuai rancangan lama. Perkuat konsep berikut:
+- Time-box membatasi durasi Sprint, bukan berarti seluruh Product Backlog menjadi beku.
+- Sprint Goal menjelaskan hasil/tujuan yang ingin dicapai, bukan hanya daftar tugas.
+- Item yang dipilih ke Sprint Backlog mempertimbangkan nilai bisnis, prioritas, dependensi, risiko, dan kapasitas tim.
+- Selama Sprint, detail pekerjaan dapat diperjelas dan penyesuaian dilakukan secara kolaboratif selama tidak merusak Sprint Goal atau dilakukan sebagai penambahan scope tanpa kendali.
+- Pada akhir time-box, backlog dan estimasi dapat ditinjau serta diprioritaskan ulang untuk iterasi selanjutnya.
+
+Dengan demikian, hindari kalimat absolut bahwa seluruh scope Sprint tidak boleh berubah dalam kondisi apa pun. Tekankan stabilitas tujuan Sprint dan pengelolaan perubahan yang disiplin.
+
+#### F. Prioritization and Dependencies `[tetap — dibuat operasional]`
+
+Pertahankan kriteria business value dan technical dependencies. Tambahkan pertanyaan praktis:
+- Story mana yang paling mendukung tujuan/benefit dari Business Case?
+- Apakah ada Story yang menjadi prasyarat bagi Story lain?
+- Apakah pekerjaan berisiko/menantang perlu diuji lebih awal?
+- Apakah pilihan ini masih realistis terhadap kapasitas tim?
+
+Tidak harus menambahkan metode prioritisasi baru yang rumit. Gunakan prioritas High/Medium/Low dari backlog Modul 2 sebagai titik awal.
+
+### 5.4 Struktur bab yang direkomendasikan
+
+1. **THE ART OF ESTIMATION (STORY POINTS)**
+   - 1.1 The Shift from Hours to Relative Effort `[diperdalam]`
+   - 1.2 Fibonacci Sequence and Planning Poker `[tetap dan diperdalam]`
+   - 1.3 From Project-Level Estimate to Team Capacity `[baru, singkat]`
+2. **SPRINT PLANNING MECHANICS**
+   - 2.1 The Concept of Time-boxing and Sprint Goal `[diperdalam]`
+   - 2.2 Strategic Backlog Selection, Dependencies, and Capacity `[diperdalam]`
+   - 2.3 Operational Workflow in Jira `[tetap]`
+
+### 5.5 Kegiatan praktikum dan penugasan
+
+**Pertahankan Activity 1 dan Activity 2 berikut keluaran utamanya.**
+
+**Activity 1 — Practicum: Planning Poker & Estimation**
+- Gunakan User Stories yang telah dibuat dan diprioritaskan pada Modul 2, bukan membuat backlog baru.
+- Tinjau kejelasan Story dan Acceptance Criteria sebelum memberi poin.
+- Lakukan Planning Poker menggunakan skala Fibonacci yang sudah disepakati.
+- Gunakan reference story dan bahas perbedaan nilai.
+- Simpan nilai akhir serta alasan singkat untuk Story dengan perbedaan estimasi yang besar.
+- Pastikan semua User Stories dalam backlog memperoleh Story Point sesuai tuntutan modul lama.
+
+**Activity 2 — Assignment: Jira Sprint Setup & Activation**
+- Masukkan Story Point ke field Jira.
+- Buat Sprint 1 dan pilih Stories dengan prioritas, business value, dependensi, serta kapasitas tim sebagai dasar.
+- Tetapkan Sprint Name, durasi dua minggu, tanggal mulai/selesai, dan Sprint Goal.
+- Pastikan Sprint 1 berstatus Active dan item terpilih tampil pada Active Sprint Board.
+- Minta tim menjelaskan mengapa jumlah Story Points yang dipilih realistis, terutama karena Sprint 1 belum memiliki velocity historis.
+
+**Keluaran akhir Modul 3:**
+1. Seluruh User Stories memiliki Story Point.
+2. Catatan hasil Planning Poker dan alasan estimasi yang diperlukan.
+3. Sprint Goal dan daftar Sprint Backlog untuk Sprint 1.
+4. Sprint 1 berstatus Active di Jira, dengan tanggal dan durasi sesuai ketentuan praktikum.
+
+### 5.6 Koreksi konsistensi dan penilaian Modul 3
+
+- Rubric saat ini memakai label komponen **“Charter”** untuk menilai kelengkapan dan kewajaran Story Points. Ganti label tersebut menjadi **“Story Point Estimation”** atau **“Estimation Quality”** agar tidak tertukar dengan Project Charter dari Modul 1.
+- Masukkan ke kriteria *Sprint Setup* penilaian Sprint Goal dan kesesuaian kapasitas, tanpa harus mengubah bobot total Individual 30% dan Group 70%.
+- Kriteria *Priority Logic* dapat tetap digunakan, tetapi pertegas bahwa alasan prioritas harus mengacu pada business value, dependency, risiko, dan kapasitas tim.
+- Ada kalimat pada Activity 1 yang meminta tim menyepakati “price”/difficulty setiap ticket **sebelum memasuki laboratorium**, padahal aktivitas tersebut bertujuan melakukan Planning Poker secara kolaboratif. Ubah menjadi persiapan membawa daftar User Stories yang siap diestimasi; proses pemberian nilai dan konsensus dilakukan dalam sesi praktikum.
+
+---
+
+## 6. Referensi PMBOK 7 yang paling relevan
+
+Gunakan referensi berikut sebagai landasan konsep, bukan untuk menambah teori yang tidak diperlukan:
+
+- **Planning Performance Domain, Section 2.4** — perencanaan berlangsung sejak awal dan dapat diperbarui seiring berkembangnya informasi.
+- **Section 2.4.2.1, Delivery (sekitar halaman cetak 54)** — pada pendekatan iteratif/incremental, tema atau Epic dapat diuraikan menjadi fitur, User Stories, dan backlog items.
+- **Section 2.4.2.2, Estimating (sekitar halaman cetak 55–58)** — estimasi effort, duration, cost, people dan resources; estimasi awal memiliki ketidakpastian lebih tinggi; Planning Poker dan Story Points merupakan bentuk relative estimating.
+- **Section 2.4.2.3, Schedules (sekitar halaman cetak 58–62)** — pendekatan jadwal dapat predictive atau adaptive; perencanaan adaptif menggunakan release/iteration planning dan time-box.
+- **Section 2.4.2.4, Budget (sekitar halaman cetak 62–63)** — estimasi biaya diagregasi menjadi cost baseline; contingency reserve dan management reserve memiliki fungsi berbeda.
+- **Measurement Performance Domain, Section 2.7 (terutama 2.7.2.3 Baseline Performance, sekitar halaman cetak 99–100)** — kinerja aktual dapat dibandingkan dengan rencana/baseline; data pengukuran digunakan untuk mengambil tindakan dan memperbarui prakiraan.
+
+**Catatan akurasi:** COCOMO bukan metode yang ditentukan oleh PMBOK 7. Kaitkan COCOMO dengan konsep *parametric estimating* secara wajar. PMBOK 7 memberi konteks bahwa estimasi dapat menggunakan pendekatan yang berbeda, bergantung pada karakteristik dan pendekatan pengembangan proyek.
+
+---
+
+## 7. Hal yang tidak boleh dilakukan saat menyusun ulang modul
+
+1. Jangan menghapus COCOMO, tabel koefisien, studi kasus, User Story, INVEST, Acceptance Criteria, Planning Poker, Fibonacci, time-boxing, atau tutorial Jira.
+2. Jangan mengganti COCOMO dengan Story Points, atau menyamakan Person-Month dengan Story Points.
+3. Jangan menamai seluruh Product Backlog sebagai Scope Baseline formal tanpa menjelaskan perbedaannya.
+4. Jangan memperkenalkan Five Process Groups dan Ten Knowledge Areas sebagai struktur utama PMBOK 7.
+5. Jangan membuat tugas wajib baru yang jauh lebih besar daripada dua aktivitas yang telah tersedia.
+6. Jangan mengubah bobot rubric secara besar-besaran tanpa alasan dan arahan.
+7. Jangan mengarang fitur Jira atau langkah antarmuka. Jika langkah UI perlu diperbarui, verifikasi terhadap versi Jira yang berlaku saat modul ditulis.
+8. Jangan menambahkan angka persentase contingency reserve sebagai standar universal.
+9. Jangan menulis bahwa velocity sudah diketahui sebelum ada data Sprint yang selesai.
+10. Jangan mengulang materi Modul 1 secara panjang; cukup gunakan Business Case, Project Charter, batas In-Scope/Out-of-Scope, Jira Scrum Company-managed, serta Stakeholder Analysis/backlog awal bila benar-benar dihasilkan sebagai konteks/input.
+11. Jangan memakai lagi aturan Modul 1 versi lama yang membatasi kelompok maksimal tiga anggota; Modul 1 Versi 2.1 menetapkan 4–5 anggota.
+12. Jangan menyebut Stakeholder Analysis atau backlog awal sebagai luaran wajib yang sudah tersedia bila aktivitas dan ketentuan Modul 1 final belum secara eksplisit memintanya. Tandai sebagai hal yang perlu diselaraskan oleh penyusun Modul 1.
+
+---
+
+## 8. Checklist hasil revisi sebelum dianggap selesai
+
+### Modul 2
+- [ ] Tujuan dan target pembelajaran sesuai dengan isi teori dan aktivitas.
+- [ ] Keterkaitan Business Case/Project Charter dari Modul 1 dijelaskan.
+- [ ] COCOMO tetap utuh, dengan asumsi KLOC dan keterbatasan estimasi dijelaskan.
+- [ ] Effort, duration, people, dan cost dibedakan dengan benar.
+- [ ] Cost baseline, contingency reserve, management reserve, dan project budget dijelaskan tanpa menyamakan fungsinya.
+- [ ] Epic/User Story/backlog dijelaskan sebagai dekomposisi kebutuhan yang dapat berkembang.
+- [ ] Acceptance Criteria dibedakan dari Definition of Done.
+- [ ] Target minimal 3 Epics dan 10 User Stories konsisten pada seluruh bagian.
+- [ ] Dua aktivitas dan bentuk penilaian lama tetap dipertahankan.
+
+### Modul 3
+- [ ] Perbedaan COCOMO dan Story Points dijelaskan dengan jelas.
+- [ ] Story Points dipahami sebagai ukuran relatif, bukan jam atau biaya.
+- [ ] Skala Fibonacci konsisten di teori dan aktivitas.
+- [ ] Planning Poker dijelaskan sebagai proses kolaboratif untuk mencapai pemahaman/konsensus.
+- [ ] Capacity dibedakan dari velocity; Sprint 1 menggunakan perkiraan kapasitas, bukan velocity historis.
+- [ ] Sprint Goal dijelaskan sebagai tujuan hasil, tidak hanya daftar tugas.
+- [ ] Pemilihan Sprint Backlog mempertimbangkan business value, dependencies, risiko, dan kapasitas.
+- [ ] Time-box Sprint dipertahankan, dengan penjelasan bahwa backlog dapat ditinjau ulang antar-iterasi.
+- [ ] Dua aktivitas lama tetap dipertahankan dan tetap berujung pada Sprint 1 Active di Jira.
+- [ ] Label “Charter” pada rubric diganti agar tepat untuk penilaian Story Points.
+
+### Kesinambungan Modul 1–3
+- [ ] Istilah dan keluaran Modul 1 Versi 2.1 digunakan secara konsisten.
+- [ ] Ketentuan tim 4–5 mahasiswa dan lima peran fungsional digunakan; tidak ada sisa aturan lama maksimal tiga mahasiswa.
+- [ ] Modul 2 menggunakan Business Case, Project Charter, batas In-Scope/Out-of-Scope, workspace Jira, dan output stakeholder/backlog awal hanya sejauh benar-benar diwajibkan di Modul 1; mahasiswa tidak diminta mengulang inisiasi.
+- [ ] Modul 3 menggunakan backlog Modul 2, bukan membuat daftar kebutuhan baru.
+- [ ] Keluaran Modul 3 dapat digunakan oleh Modul 4 untuk menentukan prototipe berdasarkan User Stories dan Acceptance Criteria.
+
+---
+
+## 9. Instruksi kerja untuk ChatGPT pada tahap penyusunan naskah
+
+Saat diminta menulis revisi lengkap Modul 2 atau Modul 3:
+
+1. Baca ulang file modul terkait dan `Modul 1 - Inisiasi Proyek & Pengaturan Jira(1).pdf` Versi 2.1 sebagai acuan terkini. Jika versi baru diunggah, gunakan versi paling baru. Gunakan dokumen asli sebagai dasar, bukan hanya rencana ini.
+2. Tampilkan terlebih dahulu struktur revisi dan tandai setiap materi sebagai `[tetap]`, `[diperdalam]`, `[revisi]`, atau `[baru]`.
+3. Tulis materi secara bertahap mengikuti urutan modul. Setiap konsep baru harus memiliki penjelasan sederhana, alasan pentingnya konsep, contoh kontekstual, dan hubungan ke aktivitas praktikum.
+4. Pertahankan aktivitas lama dan edit instruksinya hanya untuk meningkatkan kejelasan, konsistensi target, dan kualitas pemahaman.
+5. Periksa kembali konsistensi antara Objectives, Module Targets, isi teori, Activity 1, Activity 2, Required/Assessed Output, dan Assessment Rubric.
+6. Gunakan PMBOK 7 secara akurat dan cantumkan bagian/halaman cetak yang relevan ketika membuat klaim berbasis buku.
+7. Jangan mengasumsikan bahwa rencana ini menggantikan keputusan instruktur. Jika ada aturan praktikum yang berbeda, pertahankan ketentuan resmi dan tandai konflik untuk ditinjau.
+
+**Hasil akhir yang diharapkan:** Modul 2 dan Modul 3 tetap terasa sebagai modul praktikum yang sama, tetapi mahasiswa memahami alasan di balik setiap perhitungan, artefak, keputusan prioritas, dan konfigurasi Jira—bukan sekadar mengikuti tutorial.
